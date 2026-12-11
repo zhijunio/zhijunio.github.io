@@ -14,7 +14,7 @@ const terms = listCategoryTerms(sortPosts(await getPosts()));
 <Layout title="分类" description="按分类浏览文章">
   <section class="taxonomy-page" aria-label="分类列表">
     <h1>分类</h1>
-    <ul class="taxonomy-cloud">
+    <ul class="taxonomy-cloud taxonomy-cloud--categories">
       {terms.map(term => (
         <li>
           <a href={categoryPath(term.slug)}>

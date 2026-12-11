@@ -4,6 +4,7 @@ date: 2026-12-10 08:00:00+08:00
 slug: "ubuntu-vps-docker-nginx"
 category: ops
 tags: [ "docker", "nginx", "mise" ]
+cover: "cover.webp"
 description: "使用 Ubuntu 24.04 LTS 初始化 VPS，配置 SSH、Fail2ban、Swap、mise、Docker、Nginx 和 HTTPS。"
 ---
 
@@ -150,6 +151,8 @@ sudo ufw status
 
 Docker 发布的容器端口可能绕过 UFW。容器服务只需要由 Nginx 访问时，将端口绑定到 127.0.0.1。不要把 UFW 当作 Docker 入站流量的唯一防护。详见 [Docker 防火墙说明](https://docs.docker.com/engine/network/packet-filtering-firewalls)。
 
+![Docker 公网端口可能绕过 UFW，应限制为本机绑定并由 Nginx 访问](/images/ubuntu-vps-docker-nginx/01-docker-port-boundary.webp)
+
 ## 安装 Docker
 
 以 zhijunio 登录，使用 sudo 添加 Docker 官方软件源并安装 Docker Engine 和 Compose 插件：
@@ -271,6 +274,7 @@ server {
 server {
     listen          443 ssl;
     server_name     memos.zhijun.io;
+    client_max_body_size 10m;
 
     ssl_certificate      /etc/nginx/ssl/fullchain.cer;
     ssl_certificate_key  /etc/nginx/ssl/zhijun.io.key;

@@ -4,7 +4,7 @@
   display: block;
   max-width: 100%;
   margin: 0 auto var(--space-xl);
-  border: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+  border: 1px solid var(--border);
   border-radius: 4px;
 }
 
@@ -12,8 +12,7 @@
   display: block;
   max-width: 100%;
   margin: 0 auto var(--space-xl);
-  border: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
-  border-radius: 4px;
+  overflow: visible;
 }
 
 #article > .photosuite-item:has(#post-cover) > a {
@@ -22,6 +21,21 @@
 
 #article > .photosuite-item:has(#post-cover) #post-cover {
   width: 100%;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+}
+
+#article > .photosuite-item:has(#post-cover) .photosuite-caption {
+  position: static;
+  height: auto;
+  margin-top: var(--space-xs);
+  padding: 0;
+  background: none;
+  color: var(--muted) !important;
+  font-size: var(--text-xs) !important;
+  line-height: var(--leading-snug);
+  justify-content: center;
+  text-align: center;
 }
 
 #article > .post-meta {
@@ -32,7 +46,7 @@
   gap: var(--space-xs) 0.65rem;
   margin: 0 0 var(--space-lg);
   color: var(--muted);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   line-height: var(--leading-snug);
 }
 
@@ -49,8 +63,12 @@
 
 #article > .post-meta .post-category,
 #article > .post-meta .post-tag {
-  color: color-mix(in srgb, var(--text) 62%, var(--muted));
+  color: var(--muted);
   text-decoration: none;
+}
+
+#article > .post-meta .post-category {
+  font-weight: 600;
 }
 
 #article > .post-meta .post-category:hover,

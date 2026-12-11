@@ -26,7 +26,6 @@
 - 只发布非草稿且发布时间已到的文章。未来发布时间保留在内容集合中，不显示在公开文章列表。
 - 标签使用文章 frontmatter 的 `tags`。分类和标签索引及详情页位于 `/categories`、`/categories/{category}`、`/tags` 和 `/tags/{tag}`。
 - 首页显示文章列表。向下滚动时，浏览器加载构建时生成的 `/feed/{page}.json`。
-- 动态页面使用构建时读取的 `public/data/` 数据，并按需加载 `/activity/feed/{type}/{page}.json`。
 - RSS、sitemap 和 robots 文件由 `src/pages/` 下的 Astro 路由生成。
 
 ## 图片处理与发布

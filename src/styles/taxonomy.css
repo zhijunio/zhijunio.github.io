@@ -28,6 +28,35 @@
   color: var(--accent);
 }
 
+.taxonomy-cloud--categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.taxonomy-cloud--categories a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 3.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  color: color-mix(in srgb, var(--text) 72%, var(--muted));
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.taxonomy-cloud--categories a:hover {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+  background: var(--surface-tint);
+}
+
+.taxonomy-cloud--categories a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .taxonomy-count {
   font-variant-numeric: tabular-nums;
   opacity: 0.75;
@@ -36,5 +65,20 @@
 @media (max-width: 768px) {
   .taxonomy-page > h1 {
     font-size: 1.375rem;
+  }
+
+  .taxonomy-cloud--categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .taxonomy-cloud--categories a {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .taxonomy-cloud--categories a {
+    transition: none;
   }
 }

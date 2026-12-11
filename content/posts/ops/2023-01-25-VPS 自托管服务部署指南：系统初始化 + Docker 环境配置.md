@@ -357,6 +357,7 @@ PostgreSQL 是一个功能强大的开源关系型数据库管理系统，作为
 services:
    postgres:
       image: postgres:18
+      container_name: postgres
       restart: always
       ports:
         - "5435:5432"
@@ -518,7 +519,7 @@ docker exec postgres psql -U postgres -c "CREATE DATABASE memos OWNER postgres;"
 ```yaml
 services:
   memos:
-    image: neosmemo/memos:0.18.2
+    image: neosmemo/memos:26.11.3
     container_name: memos
     environment:
       - MEMOS_DRIVER=postgres
@@ -534,13 +535,6 @@ networks:
   vps:
     external: true
 ```
-
-> **版本说明**：
->
-> - **0.21.0 版本**：支持 Mermaid、分享功能
-> - **0.22.0 版本**：去掉了分享功能
-> - 0.24.0 版本：支持 **Shortcuts**
-> - 0.24.1 版本：改变了布局
 
 1. 启动服务：
 
@@ -563,6 +557,7 @@ server {
 server {
     listen          443 ssl;
     server_name     memos.zhijun.io;
+    client_max_body_size 10m;
 
     ssl_certificate      /etc/nginx/ssl/fullchain.cer;
     ssl_certificate_key  /etc/nginx/ssl/zhijun.io.key;
@@ -574,12 +569,11 @@ server {
     ssl_prefer_server_ciphers  on;
 
     location / {
-        proxy_pass http://127.0.0.1:5230;
-        proxy_set_header Host $http_host;
+       proxy_pass http://127.0.0.1:5230;
+       proxy_set_header Host $http_host;
        proxy_set_header X-Real-IP $remote_addr;
        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
        proxy_set_header X-Forwarded-Proto $scheme;
-    
     }
 }
 ```

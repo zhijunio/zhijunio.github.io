@@ -80,16 +80,20 @@ export function initHomeFeedInfiniteScroll(): void {
   let nextPage = sentinel.dataset.nextPage?.trim() || "";
   let loading = false;
 
-  const setStatus = (text: string, visible: boolean) => {
+  const setStatus = (
+    text = "",
+    tone: "info" | "success" | "error" = "info"
+  ) => {
     if (!status) return;
     status.textContent = text;
-    status.hidden = !visible;
+    status.hidden = !text;
+    status.dataset.tone = tone;
   };
 
   const loadMore = async () => {
     if (!nextPage || loading) return;
     loading = true;
-    setStatus("加载中…", true);
+    setStatus("加载中…");
 
     try {
       const res = await fetch(`/feed/${nextPage}.json`);
@@ -101,13 +105,13 @@ export function initHomeFeedInfiniteScroll(): void {
       if (!nextPage) {
         observer.disconnect();
         sentinel.remove();
-        setStatus("已加载全部", true);
-        window.setTimeout(() => setStatus("", false), 1200);
+        setStatus("已加载全部", "success");
+        window.setTimeout(() => setStatus(), 1200);
       } else {
-        setStatus("", false);
+        setStatus();
       }
     } catch {
-      setStatus("加载失败，请向下滚动重试", true);
+      setStatus("加载失败，请向下滚动重试", "error");
     } finally {
       loading = false;
     }

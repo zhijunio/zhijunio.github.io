@@ -11,7 +11,45 @@
 }
 
 #home-feed-list > li {
-  border-bottom: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #home-feed-list > li {
+    animation: feed-item-enter 360ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+
+  #home-feed-list > li:nth-child(2) { animation-delay: 35ms; }
+  #home-feed-list > li:nth-child(3) { animation-delay: 70ms; }
+  #home-feed-list > li:nth-child(4) { animation-delay: 105ms; }
+  #home-feed-list > li:nth-child(5) { animation-delay: 140ms; }
+  #home-feed-list > li:nth-child(6) { animation-delay: 175ms; }
+
+  #home-feed-list .home-feed-title a,
+  #home-feed-list .home-feed-category,
+  #home-feed-list .home-feed-tag {
+    transition: color 150ms ease;
+  }
+}
+
+@keyframes feed-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home-feed-list > li,
+  #home-feed-list a {
+    animation: none;
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -66,7 +104,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 0.65rem 0;
+  padding: 0.75rem 0;
 }
 
 #home-feed-list time {
@@ -76,6 +114,7 @@
 
 #home-feed-list .home-feed-title {
   margin: 0 0 0.15rem;
+  color: var(--color-heading);
   font-size: 1.125rem;
   font-weight: 600;
   line-height: var(--leading-snug);
@@ -88,18 +127,18 @@
   gap: var(--space-xs) 0.65rem;
   margin: 0 0 var(--space-xs);
   color: var(--muted);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   line-height: var(--leading-snug);
 }
 
 #home-feed-list .home-feed-title a {
-  color: var(--text);
+  color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 #home-feed-list .home-feed-title a:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
@@ -113,9 +152,10 @@
 
 #home-feed-list .home-feed-desc {
   margin: 0;
-  color: color-mix(in srgb, var(--muted) 92%, var(--text));
-  font-size: var(--text-md);
-  line-height: 1.55;
+  color: var(--text);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  text-wrap: pretty;
   overflow: hidden;
   line-clamp: 2;
   display: -webkit-box;
@@ -131,7 +171,7 @@
 
 #home-feed-list .home-feed-category,
 #home-feed-list .home-feed-tag {
-  color: color-mix(in srgb, var(--text) 62%, var(--muted));
+  color: var(--muted);
   text-decoration: none;
 }
 
@@ -154,7 +194,7 @@
 
 @media (max-width: 768px) {
   #home-feed-list li > article {
-    padding: 0.55rem 0;
+    padding: 0.65rem 0;
   }
 
   #home-feed-list .home-feed-title {

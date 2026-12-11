@@ -26,7 +26,7 @@
   font-weight: 600;
   font-size: clamp(0.9375rem, 2.5vw, 1rem);
   line-height: 1.25;
-  color: var(--text);
+  color: var(--color-heading);
   text-decoration: none;
 }
 
@@ -78,6 +78,10 @@
 
 .site-header .nav-links a[aria-current="page"] {
   font-weight: 600;
+  background: var(--surface-tint);
+  border-radius: 4px;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.3em;
 }
 
 #year-progress {
@@ -100,15 +104,14 @@
   height: 2px;
   width: 100%;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--text) 9%, transparent);
-  overflow: hidden;
+  background: var(--color-primary-soft);
 }
 
 #year-progress-fill {
   height: 100%;
   width: 0;
   border-radius: 999px;
-  background: var(--accent);
+  background: color-mix(in srgb, var(--accent) 65%, white);
 }
 
 #year-progress-label {
@@ -159,10 +162,6 @@
 @media (max-width: 640px) {
   .site-header nav {
     gap: 0.35rem 0.5rem;
-  }
-
-  .site-header .site-brand {
-    max-width: calc(100% - 15.5rem);
   }
 
   .site-header .nav-links {

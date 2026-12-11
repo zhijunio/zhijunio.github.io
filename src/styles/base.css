@@ -3,10 +3,15 @@
    ================================ */
 
 :root {
-  --accent: #2563eb;
-  --bg: #fff;
-  --text: #0f172a;
-  --muted: #64748b;
+  --accent: var(--color-primary);
+  --accent-hover: var(--color-primary-hover);
+  --bg: var(--color-canvas);
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+  --highlight: var(--color-selection);
+  --surface: var(--color-code-surface);
+  --surface-tint: var(--color-primary-soft);
+  --border: var(--color-border);
   --container: 960px;
 
   /* 字体：系统 UI 栈，后面补中文回退 */
@@ -22,7 +27,7 @@
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
   --text-md: 0.9375rem;
-  --text-base: 0.9375rem;
+  --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.3125rem;
   --text-2xl: 1.5rem;
@@ -99,7 +104,7 @@ body {
   background: var(--accent);
   padding: 0.75rem 1.5rem;
   font-weight: 500;
-  color: #fff;
+  color: var(--color-on-primary);
   text-decoration: none;
   transition: top 0.2s ease-out;
 }
@@ -108,6 +113,10 @@ body {
   top: 0;
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.skip-link:hover {
+  color: var(--color-on-primary);
 }
 
 /* ================================
@@ -126,6 +135,7 @@ a {
 }
 
 a:hover {
+  color: var(--accent-hover);
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
 }
@@ -142,7 +152,7 @@ a:focus-visible {
 }
 
 :is(h1, h2, h3, h4, h5, h6) a:hover {
-  color: color-mix(in srgb, var(--accent) 75%, var(--text));
+  color: var(--accent-hover);
 }
 
 *:focus:not(:focus-visible) {
@@ -160,7 +170,7 @@ h4,
 h5,
 h6 {
   margin: var(--space-md) 0;
-  color: var(--text);
+  color: var(--color-heading);
   font-weight: 600;
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
@@ -189,7 +199,6 @@ h5 {
 
 h6 {
   font-size: 0.9375rem;
-  color: color-mix(in srgb, var(--text) 88%, var(--muted));
 }
 
 p {
@@ -222,7 +231,7 @@ menu {
 }
 
 #main-content :is(.post-content, .page-content) :where(li) {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
 }
 
 #main-content :is(.post-content, .page-content) :where(li) > :where(ul, ol) {
@@ -249,12 +258,17 @@ menu {
 }
 
 #main-content :is(.post-content, .page-content) p {
-  margin: 0.65rem 0;
+  margin: 0.8rem 0;
+  text-wrap: pretty;
+}
+
+#main-content :is(.post-content, .page-content) a[href] {
+  text-decoration: underline;
 }
 
 #main-content :is(.post-content, .page-content) :where(h2, h3, h4) {
-  margin-top: var(--space-xl);
-  margin-bottom: var(--space-sm);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
   line-height: var(--leading-snug);
   letter-spacing: -0.005em;
 }
@@ -283,7 +297,6 @@ menu {
 
 #main-content :is(.post-content, .page-content) h6 {
   font-size: 0.9375rem;
-  color: color-mix(in srgb, var(--text) 88%, var(--muted));
 }
 
 /* 文章 / 静态页页面标题（正文 h1 勿与页标题混用） */
@@ -315,16 +328,44 @@ menu {
   text-align: center;
 }
 
+.page-empty__code {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-size: clamp(4rem, 12vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+  font-variant-numeric: lining-nums;
+}
+
 .page-empty > h1 {
-  margin: 0 0 var(--space-lg);
-  font-size: var(--text-lg);
+  margin: 0 0 var(--space-xl);
+  font-size: var(--text-xl);
   font-weight: 600;
-  color: var(--muted);
+  color: var(--text);
 }
 
 .page-empty > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.55rem;
+  background: var(--accent);
+  color: var(--color-on-primary);
   font-size: var(--text-base);
   font-weight: 500;
+  text-decoration: none;
+}
+
+.page-empty > a:hover {
+  background: var(--accent-hover);
+}
+
+.page-empty > a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* 主容器下的列表默认不加缩进 */
@@ -352,14 +393,14 @@ table {
 th,
 td {
   padding: 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--text) 14%, var(--bg));
+  border: 1px solid var(--border);
   text-align: left;
 }
 
 th {
-  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  background: var(--color-surface-subtle);
   font-weight: 600;
-  color: var(--text);
+  color: var(--color-heading);
 }
 
 td {
@@ -388,7 +429,7 @@ code {
 }
 
 :not(pre) > code {
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
   padding: 0.12em 0.35em;
   border-radius: 4px;
 }
@@ -402,13 +443,13 @@ code {
 #article .code-block-wrap > pre.astro-code {
   margin: var(--space-lg) 0;
   padding: 0.7rem 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--text) 11%, var(--accent) 10%);
+  border: 1px solid var(--border);
   border-radius: 4px;
   max-width: 100%;
   overflow-x: auto;
   font-size: var(--text-sm);
   line-height: 1.55;
-  background-color: color-mix(in srgb, var(--accent) 10%, var(--bg)) !important;
+  background-color: var(--surface) !important;
   color: var(--text);
 }
 
@@ -436,7 +477,7 @@ code {
 blockquote {
   margin: var(--space-lg) 0;
   padding: 0.15rem 0 0.15rem 1rem;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--highlight);
   color: var(--muted);
   font-size: 0.98em;
   font-style: italic;
@@ -481,7 +522,7 @@ figcaption {
 hr {
   margin: var(--space-xl) 0;
   border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--text) 14%, var(--bg));
+  border-top: 1px solid var(--border);
 }
 
 @media (max-width: 768px) {
@@ -517,7 +558,7 @@ button {
   margin: 0;
   padding: 0.5rem 1rem;
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--text) 14%, var(--bg));
+  border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
   cursor: pointer;
@@ -552,7 +593,7 @@ textarea {
   margin: 0;
   padding: 0.5rem 0.75rem;
   background: var(--bg);
-  border: 1px solid color-mix(in srgb, var(--text) 14%, var(--bg));
+  border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
   transition: border-color 0.2s ease;
@@ -602,8 +643,8 @@ main,
    ================================ */
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--highlight);
+  color: var(--text);
 }
 
 mark {
@@ -613,6 +654,18 @@ mark {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 2px;
+}
+
+.home-feed-status[data-tone="info"] {
+  color: var(--color-info);
+}
+
+.home-feed-status[data-tone="success"] {
+  color: var(--color-success);
+}
+
+.home-feed-status[data-tone="error"] {
+  color: var(--color-error);
 }
 
 /* ================================
