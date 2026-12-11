@@ -3,7 +3,7 @@ title: "Spring Security 实现社交登录：GitHub、Google、Facebook 与 Appl
 date: 2026-10-27 12:00:00+08:00
 slug: spring-security-social-login
 category: java
-tags: ["spring-boot", "spring-security"]
+tags: [ "spring-security", "oauth2" ]
 description: "基于 Spring Boot 4.1.2 和 Spring Security OAuth2 Client，接入 GitHub、Google、Facebook 与 Apple 登录，并梳理授权码流程、回调配置和常见边界。"
 ---
 

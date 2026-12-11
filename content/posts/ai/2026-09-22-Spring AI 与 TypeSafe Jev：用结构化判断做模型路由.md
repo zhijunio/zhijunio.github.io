@@ -3,7 +3,7 @@ title: "Spring AI 与 TypeSafe Jev：用结构化判断做模型路由"
 date: 2026-09-22 10:00:00+08:00
 slug: spring-ai-typesafe-jev-model-router
 category: ai
-tags: ["spring-ai", "java", "llm"]
+tags: [ "spring-ai", "java", "llm" ]
 description: "介绍 Spring AI TypeSafe Jev 的结构化判断模型，并结合 Model Router 示例，实现按请求难度选择模型的成本优化方案。"
 ---
 

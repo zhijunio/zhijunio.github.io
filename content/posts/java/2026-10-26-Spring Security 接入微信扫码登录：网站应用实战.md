@@ -3,7 +3,7 @@ title: "Spring Security 接入微信扫码登录：网站应用实战"
 date: 2026-10-26 12:00:00+08:00
 slug: spring-security-wechat-qr-login
 category: java
-tags: ["spring-boot", "spring-security"]
+tags: [ "spring-security", "oauth2" ]
 description: "以微信开放平台网站应用为例，讲解扫码授权、state 校验、code 兑换、openid 账号映射，以及如何建立本站 Spring Security 会话。"
 ---
 

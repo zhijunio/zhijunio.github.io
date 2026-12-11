@@ -3,7 +3,7 @@ title: "ThingsBoard MFA 实现解析：从密码认证到二次验证"
 date: 2026-10-27 11:00:00+08:00
 slug: thingsboard-mfa-implementation
 category: iot
-tags: ["thingsboard", "spring-security"]
+tags: [ "thingsboard", "spring-security" ]
 description: "从 ThingsBoard 源码追踪 MFA 登录分支、临时 JWT、二次验证因素和强制配置流程。"
 ---
 

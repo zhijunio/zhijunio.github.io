@@ -4,7 +4,7 @@ description: "学习如何使用Docker Model Runner和Spring AI构建本地AI应
 date: 2025-10-09 08:00:00+08:00
 slug: docker-model-runner-spring-ai-local-ai-application
 category: ai
-tags: [ "spring-ai", "rag", "docker" ]
+tags: [ "spring-ai", "docker" ]
 ---
 
 你是否担心将敏感数据发送到云端AI服务？是否希望完全掌控AI模型的使用，而不受API限制和费用困扰？今天我们来探索一个全新的解决方案——**使用Docker Model Runner和Spring AI在本地环境中运行AI模型**。

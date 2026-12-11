@@ -3,7 +3,7 @@ title: "Spring Security 实现 GitHub Device Flow 登录：原理与实战"
 date: 2026-10-26 15:00:00+08:00
 slug: spring-security-github-device-flow-login
 category: java
-tags: ["spring-boot", "spring-security"]
+tags: [ "spring-security", "oauth2" ]
 description: "讲解 GitHub OAuth Device Flow 的设备码、轮询和授权边界，并用 Spring Boot 4.1.2 与 Spring Security 建立浏览器登录会话。"
 ---
 

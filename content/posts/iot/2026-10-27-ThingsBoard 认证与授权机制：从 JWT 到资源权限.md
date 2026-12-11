@@ -3,7 +3,7 @@ title: "ThingsBoard 认证与授权机制：从 JWT 到资源权限"
 date: 2026-10-27 10:00:00+08:00
 slug: thingsboard-authentication-authorization
 category: iot
-tags: ["thingsboard", "spring-security"]
+tags: [ "thingsboard", "spring-security" ]
 description: "从 ThingsBoard 源码梳理用户名密码登录、JWT 请求认证，以及 SYS_ADMIN、TENANT_ADMIN、CUSTOMER_USER 的资源权限检查。"
 ---
 

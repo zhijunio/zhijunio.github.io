@@ -3,7 +3,7 @@ title: "macOS 上用 Colima 跑 Docker：安装、日常用法与 DNS 踩坑"
 date: 2026-11-05 13:35:00+08:00
 slug: colima-macos-docker
 category: ops
-tags: [ "docker", "colima", "macos", "lima" ]
+tags: [ "docker", "colima", "macos" ]
 description: "在 Mac 上用 Colima（Lima + Docker）替代 OrbStack，含 profile、context 切换，以及拉镜像 [::1]:53 DNS 故障的修复。"
 ---
 
