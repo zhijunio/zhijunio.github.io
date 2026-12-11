@@ -1,1 +1,33 @@
-š+XMºè®Zv)à±ëmŠx,~)^ş­†æÿÎ£ºx¨‚+a¹¸¨şh¬zÚ&•3Œ.–«±ç«®ŠÚ¶X§{g(–é§÷e)u«^vêl¶·ššG²Â+a‹Ú–çÆ—œµç
+/**
+ * ç«™ç‚¹é…ç½®ã€‚å›¾ç‰‡ CDN è§ `src/utils/blogImages.ts`ã€‚
+ */
+export const CDN_ORIGIN = "https://cos.zhijun.io";
+
+export const CDN_IMAGES_BASE = `${CDN_ORIGIN}/images`;
+
+export const SITE = {
+  website: "https://blog.zhijun.io",
+  author: "ZhiJun",
+  description: "è®°å½• AIã€Javaã€ç‰©è”ç½‘ã€è¿ç»´ã€æ¶æ„ä¸ç¬”è®°çš„åšå®¢",
+  title: "ZhiJun Blog",
+
+  logo: "/images/avatar.webp",
+
+  googleSiteVerification: "702mzR8WJvXKVdS3ergTkQEIWAMuwniGMAIeE6wPRhc",
+  bingSiteVerification: "5995FAD202DE5A364D652266E4C4E0E0",
+
+  postPerIndex: 10,
+
+  lang: "zh-CN",
+  timezone: "Asia/Shanghai",
+
+  defaultOgImage: "/og.webp",
+
+} as const;
+
+/** æµè§ˆå™¨æ ‡ç­¾é¡µ `<title>`ï¼šé¦–é¡µä»…ç«™ç‚¹åï¼Œå…¶ä½™ä¸ºã€Œé¡µé¢æ ‡é¢˜ | ç«™ç‚¹åã€ã€‚ */
+export function formatDocumentTitle(pageTitle?: string | null): string {
+  const t = pageTitle?.trim();
+  if (!t || t === SITE.title) return SITE.title;
+  return `${t} | ${SITE.title}`;
+}
