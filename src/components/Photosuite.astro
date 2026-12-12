@@ -3,17 +3,77 @@ import "photosuite/dist/photosuite.css";
 ---
 
 <script>
-  import { CDN_IMAGES_BASE } from "@/config";
   import { photosuite } from "photosuite/client";
 
-  const options = {
-    scope: "#article",
-    imageBase: import.meta.env.PROD ? CDN_IMAGES_BASE : "/images",
-    exif: false,
-  };
+  const selector = "a[data-fancybox]";
+  const initialized = new WeakSet<HTMLElement>();
 
   function runPhotosuite() {
-    photosuite(options);
+    const article = document.querySelector<HTMLElement>("#article");
+    if (!article || initialized.has(article)) return;
+    initialized.add(article);
+
+    // Keep image captions and grids in place without downloading the viewer.
+    for (const image of article.querySelectorAll("img")) {
+      const media = image.closest("picture") ?? image;
+      if (media.closest("a") || !image.getAttribute("src")) continue;
+      const link = document.createElement("a");
+      link.href = image.src;
+      link.dataset.fancybox = "markdown";
+      media.replaceWith(link);
+      link.append(media);
+    }
+    photosuite({ scope: "#article", fancybox: false, exif: false });
+
+    let loading = false;
+    article.addEventListener("click", async event => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      )
+        return;
+      const link = event.target.closest<HTMLAnchorElement>(selector);
+      if (!link || !article.contains(link)) return;
+
+      event.preventDefault();
+      if (loading) return;
+      loading = true;
+      try {
+        const { Fancybox } = await import("@fancyapps/ui");
+        if (!link.isConnected) return;
+        const gallery = Array.from(
+          article.querySelectorAll<HTMLAnchorElement>(selector)
+        ).filter(item => item.dataset.fancybox === link.dataset.fancybox);
+        Fancybox.fromNodes(gallery, {
+          startIndex: gallery.indexOf(link),
+          triggerEl: link,
+          triggerEvent: event,
+          wheel: "slide",
+          Hash: false,
+          Carousel: {
+            Thumbs: false,
+            infinite: false,
+            Toolbar: {
+              display: { left: ["counter"], right: ["autoplay", "close"] },
+            },
+          },
+          on: {
+            wheel: (instance, wheelEvent) => {
+              if (instance.getState() === 2) wheelEvent.preventDefault();
+            },
+          },
+        });
+      } catch {
+        if (link.isConnected) window.location.assign(link.href);
+      } finally {
+        loading = false;
+      }
+    });
   }
 
   runPhotosuite();
