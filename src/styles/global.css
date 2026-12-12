@@ -1,2 +1,20 @@
-@import "./colors.css";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("../");
+@import "./tokens.css";
 @import "./base.css";
+
+/* 复用现有语义 token。不引入 Preflight，保留文章和组件的基础样式。 */
+@theme inline {
+  --color-blog-accent: var(--blog-color-accent);
+  --color-blog-canvas: var(--blog-color-canvas);
+  --color-blog-text: var(--blog-color-text);
+  --color-blog-on-accent: var(--blog-color-on-accent);
+  --font-blog-sans: var(--blog-font-family-sans);
+  --container-blog-content: var(--blog-layout-content-max);
+  --spacing-blog-block: var(--blog-space-md);
+  --spacing-blog-gutter: var(--blog-space-page-gutter);
+  --spacing-blog-gutter-compact: var(--blog-space-page-gutter-compact);
+  --spacing-blog-floating: var(--blog-space-floating-control-offset);
+  --spacing-blog-touch-target: var(--blog-size-touch-target);
+}

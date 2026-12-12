@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite";
 import { SITE } from "./src/config";
 import {
   getImagesAssetBase,
@@ -78,6 +79,7 @@ export default defineConfig({
   trailingSlash: "ignore",
   build: { format: "file" },
   vite: {
+    plugins: [tailwindcss()],
     optimizeDeps: {
       exclude: ["photosuite/client", "@resvg/resvg-js"],
     },

@@ -1,16 +1,20 @@
 # ZhiJun Blog
 
-基于 **Astro 6** 的静态技术博客（中文），文章在 `content/posts/`（`ai/`、`java/`、`iot/`、`ops/`、`arch/`、`notes/` 子目录与 `category` 一致，路由统一为 `/posts/{slug}`）。
+基于 **Astro 7** 的静态技术博客（中文），文章在 `content/posts/`（`ai/`、`java/`、`iot/`、`ops/`、`arch/`、`notes/` 子目录与 `category` 一致，路由统一为 `/posts/{slug}`）。
 
 ## 技术栈
 
-| 类别     | 技术                   |
-| -------- | ---------------------- |
-| 框架     | Astro 6.x              |
-| 样式     | 手写 CSS（`base.css`） |
-| 包管理   | pnpm                   |
-| 语言     | TypeScript             |
-| 构建输出 | 纯静态 SSG             |
+| 类别     | 技术                      |
+| -------- | ------------------------- |
+| 框架     | Astro 7.x                 |
+| 样式     | Tailwind CSS 4 + 现有 CSS |
+| 包管理   | pnpm                      |
+| 语言     | TypeScript                |
+| 构建输出 | 纯静态 SSG                |
+
+## 样式
+
+Tailwind 通过 Vite 接入，入口是 `src/styles/global.css`。新增界面优先使用 Tailwind 工具类；`src/styles/blog.tokens.json` 是配色、排版、间距与布局的单一来源，采用 [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/format/)。修改 JSON 后运行 `pnpm tokens:generate` 生成 CSS，CI 会检查两者一致。`@theme inline` 将它们映射为 `bg-blog-accent`、`font-blog-sans`、`px-blog-gutter`、`max-w-blog-content` 等工具类，不重复写具体值。当前不启用 Preflight，文章正文、代码块等样式继续使用既有 CSS，避免迁移时改变显示效果。
 
 ## 目录结构
 

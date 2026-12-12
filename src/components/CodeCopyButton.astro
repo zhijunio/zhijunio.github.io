@@ -97,12 +97,12 @@
     z-index: 2;
     margin: 0;
     padding: 0.2rem 0.55rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--blog-color-border);
     border-radius: 4px;
-    background: var(--bg);
-    color: var(--muted);
-    font-size: var(--text-xs);
-    line-height: var(--leading-snug);
+    background: var(--blog-color-canvas);
+    color: var(--blog-color-text-muted);
+    font-size: var(--blog-font-size-xs);
+    line-height: var(--blog-line-height-snug);
     cursor: pointer;
     transition:
       color 0.15s ease,
@@ -112,22 +112,22 @@
   #article .code-block-wrap:hover .code-copy-btn,
   #article .code-copy-btn:hover,
   #article .code-copy-btn:focus-visible {
-    color: var(--accent);
+    color: var(--blog-color-accent);
     border-color: color-mix(
       in srgb,
-      var(--accent) 35%,
-      color-mix(in srgb, var(--text) 14%, var(--bg))
+      var(--blog-color-accent) 35%,
+      color-mix(in srgb, var(--blog-color-text) 14%, var(--blog-color-canvas))
     );
   }
 
   #article .code-copy-btn.is-copied {
-    color: var(--color-success);
-    border-color: color-mix(in srgb, var(--color-success) 45%, var(--border));
+    color: var(--blog-color-success);
+    border-color: color-mix(in srgb, var(--blog-color-success) 45%, var(--blog-color-border));
   }
 
   #article .code-copy-btn.is-copy-failed {
-    color: var(--color-error);
-    border-color: color-mix(in srgb, var(--color-error) 40%, var(--border));
+    color: var(--blog-color-error);
+    border-color: color-mix(in srgb, var(--blog-color-error) 40%, var(--blog-color-border));
   }
 
   @media (max-width: 640px) {

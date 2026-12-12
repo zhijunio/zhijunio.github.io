@@ -12,21 +12,13 @@ import IconChevronUp from "@/assets/icons/IconChevronUp.svg";
 </button>
 
 <style>
+  @reference "../styles/global.css";
+
   #back-to-top {
-    position: fixed;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    z-index: 50;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--text) 14%, var(--bg));
-    background: var(--bg);
-    color: var(--text);
+    @apply fixed right-blog-floating bottom-blog-floating z-50 flex size-blog-touch-target items-center justify-center rounded-[50%] p-0;
+    border: 1px solid color-mix(in srgb, var(--blog-color-text) 14%, var(--blog-color-canvas));
+    background: var(--blog-color-canvas);
+    color: var(--blog-color-text);
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
     opacity: 0;
     visibility: hidden;
@@ -44,8 +36,8 @@ import IconChevronUp from "@/assets/icons/IconChevronUp.svg";
   }
 
   #back-to-top:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--blog-color-accent);
+    color: var(--blog-color-accent);
   }
 </style>
 
