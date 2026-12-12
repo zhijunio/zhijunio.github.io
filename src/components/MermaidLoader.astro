@@ -24,7 +24,23 @@
   }
 
   function scheduleMermaid() {
-    void renderMermaidDiagrams();
+    const diagrams = document.querySelectorAll("pre.mermaid");
+    if (!diagrams.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      void renderMermaidDiagrams();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        void renderMermaidDiagrams();
+      },
+      { rootMargin: "220px 0px" }
+    );
+    diagrams.forEach(diagram => observer.observe(diagram));
   }
 
   if (document.readyState === "loading") {
