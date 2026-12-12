@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from "astro";
+import ArticleOutlineLinks from "./ArticleOutlineLinks.astro";
 
 interface Props {
   headings: MarkdownHeading[];
@@ -22,32 +23,24 @@ for (const heading of headings) {
     sections.push({ heading, children: [] });
   }
 }
-
-const href = (slug: string) => `#${encodeURIComponent(slug)}`;
 ---
 
-{headings.length >= 3 && (
-  <details class="article-outline" data-pagefind-ignore="all">
-    <summary>文章大纲</summary>
-    <nav aria-label="文章大纲">
-      <ul>
-        {sections.map(({ heading, children }) => (
-          <li>
-            <a href={href(heading.slug)}>{heading.text}</a>
-            {children.length > 0 && (
-              <ul>
-                {children.map(child => (
-                  <li>
-                    <a href={href(child.slug)}>{child.text}</a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </details>
+{headings.length >= 3 ? (
+  <div class="article-with-outline">
+    <details class="article-outline" data-pagefind-ignore="all">
+      <summary>文章大纲</summary>
+      <ArticleOutlineLinks sections={sections} />
+    </details>
+    <aside class="article-outline-sidebar" data-pagefind-ignore="all">
+      <p>文章大纲</p>
+      <ArticleOutlineLinks sections={sections} />
+    </aside>
+    <div class="article-reading">
+      <slot />
+    </div>
+  </div>
+) : (
+  <slot />
 )}
 
 <style>
@@ -72,27 +65,60 @@ const href = (slug: string) => `#${encodeURIComponent(slug)}`;
     border-radius: inherit;
   }
 
-  nav {
-    padding: 0 var(--blog-space-md) var(--blog-space-md);
-    font-size: var(--blog-font-size-md);
-    line-height: var(--blog-line-height-normal);
+  .article-outline-sidebar {
+    display: none;
   }
 
-  ul {
-    margin: 0;
-    padding-inline-start: var(--blog-space-xl);
-  }
+  @media (min-width: 75rem) {
+    :global(#main-content:has(.article-with-outline)) {
+      --outline-rail: 13.5rem;
+      --outline-gap: calc(2 * var(--blog-space-page-gutter));
+      max-width: calc(
+        var(--blog-layout-content-max) + var(--outline-rail) +
+          var(--outline-gap)
+      );
+    }
 
-  li + li,
-  li ul {
-    margin-block-start: var(--blog-space-xs);
-  }
+    :global(
+      #article:has(.article-with-outline)
+        > :is(h1, .post-meta, #post-cover, .photosuite-item:has(#post-cover))
+    ) {
+      max-width: calc(100% - var(--outline-rail) - var(--outline-gap));
+      margin-inline: 0 auto;
+    }
 
-  li::marker {
-    color: var(--blog-color-text-muted);
-  }
+    .article-with-outline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--outline-rail);
+      column-gap: var(--outline-gap);
+      align-items: start;
+    }
 
-  a {
-    overflow-wrap: anywhere;
+    .article-outline {
+      display: none;
+    }
+
+    .article-reading {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+
+    .article-outline-sidebar {
+      position: sticky;
+      top: 4.75rem;
+      grid-area: 1 / 2;
+      display: block;
+      max-height: calc(100dvh - 6rem);
+      overflow-y: auto;
+      border-inline-start: 1px solid var(--blog-color-border);
+      padding: var(--blog-space-xs) var(--blog-space-sm) var(--blog-space-md)
+        var(--blog-space-lg);
+    }
+
+    .article-outline-sidebar > p {
+      margin: 0 0 var(--blog-space-md);
+      color: var(--blog-color-heading);
+      font-weight: 600;
+    }
   }
 </style>

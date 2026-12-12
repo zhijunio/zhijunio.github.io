@@ -70,10 +70,10 @@ const body = post.body ?? "";
       )
     }
 
-    <ArticleOutline headings={headings} />
-
-    <div class="post-content">
-      <Content />
-    </div>
+    <ArticleOutline headings={headings}>
+      <div class="post-content">
+        <Content />
+      </div>
+    </ArticleOutline>
   </article>
 </Layout>
