@@ -2,8 +2,6 @@
 title: "Obsidian + Git 搭建第二大脑：PARA 与书签管理"
 date: 2026-05-19 10:00:00+08:00
 slug: "20260517-weekly"
-category: notes
-tags: [ "obsidian", "git" ]
 draft: false
 description: "本周（5/11～5/17）：用 Obsidian + Git 搭建 second-brain 第二大脑，Telegram/Hermes Agent、PARA 目录与书签 Skill 替代 Linkding；11 路定时推送、Memos 同步与注意力治理；精简 GitHub 与 Wiki 囤积。"
 ---
