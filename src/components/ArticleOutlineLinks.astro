@@ -1,0 +1,79 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  sections: { heading: MarkdownHeading; children: MarkdownHeading[] }[];
+}
+
+const { sections } = Astro.props;
+const href = (slug: string) => `#${encodeURIComponent(slug)}`;
+---
+
+<nav aria-label="文章大纲">
+  <ul>
+    {sections.map(({ heading, children }) => (
+      <li>
+        <a href={href(heading.slug)}>{heading.text}</a>
+        {children.length > 0 && (
+          <ul>
+            {children.map(child => (
+              <li>
+                <a href={href(child.slug)}>{child.text}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  nav {
+    padding: 0 var(--blog-space-md) var(--blog-space-md);
+    font-size: var(--blog-font-size-md);
+    line-height: var(--blog-line-height-normal);
+  }
+
+  ul {
+    margin: 0;
+    padding-inline-start: var(--blog-space-xl);
+  }
+
+  li + li,
+  li ul {
+    margin-block-start: var(--blog-space-xs);
+  }
+
+  li::marker {
+    color: var(--blog-color-text-muted);
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  :global(.article-outline-sidebar) nav {
+    padding: 0;
+    font-size: var(--blog-font-size-sm);
+  }
+
+  :global(.article-outline-sidebar) ul {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  :global(.article-outline-sidebar) li ul {
+    border-inline-start: 1px solid var(--blog-color-border);
+    padding-inline-start: var(--blog-space-md);
+  }
+
+  :global(.article-outline-sidebar) a {
+    color: var(--blog-color-text-muted);
+  }
+
+  :global(.article-outline-sidebar) a:hover,
+  :global(.article-outline-sidebar) a:focus-visible {
+    color: var(--blog-color-accent);
+  }
+</style>
