@@ -17,6 +17,7 @@ const created = formatFeedDate(date);
 const coverPath = resolveBlogImageRef(cover, slug);
 const coverSrc = coverPath ? siteImageHref(coverPath) : undefined;
 const coverSize = coverPath ? await getPostCoverSize(coverPath) : undefined;
+const coverAlt = `${title} — 封面`;
 
 const { Content } = await render(post);
 const body = post.body ?? "";
@@ -27,6 +28,9 @@ const body = post.body ?? "";
   description={getEntryDescription(post)}
   pubDatetime={date}
   modDatetime={updated}
+  shareImage={
+    coverSrc && coverSize ? { src: coverSrc, alt: coverAlt, ...coverSize } : undefined
+  }
 >
   <ArticleExtras body={body} hasCover={Boolean(coverSrc)} />
   <article id="article" data-pagefind-body>
@@ -42,7 +46,7 @@ const body = post.body ?? "";
           src={coverSrc}
           width={coverSize?.width}
           height={coverSize?.height}
-          alt={`${title} — 封面`}
+          alt={coverAlt}
           fetchpriority="high"
           decoding="async"
         />

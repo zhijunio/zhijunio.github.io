@@ -16,6 +16,7 @@ export interface Props {
   robots?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
+  shareImage?: { src: string; alt: string; width: number; height: number };
 }
 
 const renderedPath = Astro.url.pathname.replace(/\.html?$/, "");
@@ -28,6 +29,7 @@ const {
   robots,
   pubDatetime,
   modDatetime,
+  shareImage,
 } = Astro.props;
 
 const rawTitle = titleProp?.trim() ?? "";
@@ -47,9 +49,15 @@ const siteOrigin = import.meta.env.DEV
   ? Astro.url.origin
   : (Astro.site?.origin ?? Astro.url.origin);
 const ogImageRef = devLocalImageRef(SITE.defaultOgImage);
-const socialImageURL = /^https?:\/\//i.test(ogImageRef)
+const defaultSocialImageURL = /^https?:\/\//i.test(ogImageRef)
   ? ogImageRef
   : publicImageAbsoluteUrl(SITE.defaultOgImage, siteOrigin);
+const socialImageURL = shareImage
+  ? new URL(shareImage.src, siteOrigin).href
+  : defaultSocialImageURL;
+const socialImageAlt = shareImage?.alt ?? SITE.title;
+const socialImageWidth = shareImage?.width ?? 1200;
+const socialImageHeight = shareImage?.height ?? 630;
 
 const structuredData = isArticlePage
   ? {
@@ -62,7 +70,13 @@ const structuredData = isArticlePage
       image: socialImageURL,
       datePublished: pubDatetime?.toISOString(),
       ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-      author: [{ "@type": "Person", name: SITE.author }],
+      author: [
+        {
+          "@type": "Person",
+          name: SITE.author,
+          url: new URL("/about", SITE.website).href,
+        },
+      ],
       publisher: {
         "@type": "Organization",
         name: SITE.title,
@@ -100,9 +114,12 @@ const structuredData = isArticlePage
     <meta property="og:description" content={fullDescription} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={socialImageURL} />
-    <meta property="og:image:alt" content={SITE.title} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta property="og:image:width" content={String(socialImageWidth)} />
+    <meta property="og:image:height" content={String(socialImageHeight)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:type" content={ogType} />

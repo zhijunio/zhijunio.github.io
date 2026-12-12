@@ -51,13 +51,13 @@ Next.js (App Router) + TypeScript + Tailwind CSS；Zustand + React Query；Supab
 
 并且，还让 AI 做了一下竞品分析，AI 的回答如下。
 
-> # 一、产品定位回顾
+> ### 一、产品定位回顾
 >
 > - **目标用户**：输入驱动型（习惯先存后看）
 > - **核心价值**：流式展示 + 标签，缓解「存而不看」
 > - **功能组合**：RSS 订阅 + 书签 + 闪念，支持「保存为书签」「划线生成闪念」
 >
-> # 二、竞品概览
+> ### 二、竞品概览
 >
 > | 品类        | 代表产品                        | 特点                    |
 > | ----------- | ------------------------------- | ----------------------- |
@@ -67,7 +67,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS；Zustand + React Query；Supab
 > | 闪念/灵感   | Drafts, Apple Notes             | 轻量，但和 RSS/书签割裂 |
 >
 >
-> # 三、Flux 的优劣势
+> ### 三、Flux 的优劣势
 >
 > **优势**
 >
@@ -87,7 +87,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS；Zustand + React Query；Supab
 > | **护城河弱**   | 技术门槛不高，容易被模仿或整合进大产品  |
 >
 >
-> # 四、提升竞争力的方向
+> ### 四、提升竞争力的方向
 >
 > 1. **聚焦细分人群**
 >
@@ -112,7 +112,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS；Zustand + React Query；Supab
 > 针对中文内容、工作流做优化，避开与 Pocket、Feedly 的正面竞争。
 >
 >
-># 五、简要结论
+> ### 五、简要结论
 >
 > - **当前**：作为 MVP，功能组合有吸引力，但差异化还不够强，直接和 Pocket、Feedly 等正面竞争难度较大。  
 > - **有机会**：若能在细分人群、中文市场、AI 能力或隐私/本地化上做出清晰优势，有机会找到自己的市场空间。  
