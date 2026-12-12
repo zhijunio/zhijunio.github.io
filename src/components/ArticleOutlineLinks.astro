@@ -53,29 +53,27 @@ const href = (slug: string) => `#${encodeURIComponent(slug)}`;
     overflow-wrap: anywhere;
   }
 
-  @media (min-width: 75rem) {
-    nav {
-      padding: 0;
-      font-size: var(--blog-font-size-sm);
-    }
+  :global(.article-outline-sidebar) nav {
+    padding: 0;
+    font-size: var(--blog-font-size-sm);
+  }
 
-    ul {
-      list-style: none;
-      padding-inline-start: 0;
-    }
+  :global(.article-outline-sidebar) ul {
+    list-style: none;
+    padding-inline-start: 0;
+  }
 
-    li ul {
-      border-inline-start: 1px solid var(--blog-color-border);
-      padding-inline-start: var(--blog-space-md);
-    }
+  :global(.article-outline-sidebar) li ul {
+    border-inline-start: 1px solid var(--blog-color-border);
+    padding-inline-start: var(--blog-space-md);
+  }
 
-    a {
-      color: var(--blog-color-text-muted);
-    }
+  :global(.article-outline-sidebar) a {
+    color: var(--blog-color-text-muted);
+  }
 
-    a:hover,
-    a:focus-visible {
-      color: var(--blog-color-accent);
-    }
+  :global(.article-outline-sidebar) a:hover,
+  :global(.article-outline-sidebar) a:focus-visible {
+    color: var(--blog-color-accent);
   }
 </style>

@@ -69,28 +69,15 @@ for (const heading of headings) {
     display: none;
   }
 
-  @media (min-width: 75rem) {
+  /* Keep the reading column aligned with the header; use the outer gutter. */
+  @media (min-width: 90rem) {
     :global(#main-content:has(.article-with-outline)) {
-      --outline-rail: 13.5rem;
-      --outline-gap: calc(2 * var(--blog-space-page-gutter));
-      max-width: calc(
-        var(--blog-layout-content-max) + var(--outline-rail) +
-          var(--outline-gap)
-      );
-    }
-
-    :global(
-      #article:has(.article-with-outline)
-        > :is(h1, .post-meta, #post-cover, .photosuite-item:has(#post-cover))
-    ) {
-      max-width: calc(100% - var(--outline-rail) - var(--outline-gap));
-      margin-inline: 0 auto;
+      overflow: visible;
     }
 
     .article-with-outline {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) var(--outline-rail);
-      column-gap: var(--outline-gap);
+      grid-template-columns: minmax(0, 1fr) 0;
       align-items: start;
     }
 
@@ -108,6 +95,8 @@ for (const heading of headings) {
       top: 4.75rem;
       grid-area: 1 / 2;
       display: block;
+      inline-size: 13.5rem;
+      margin-inline-start: var(--blog-space-page-gutter);
       max-height: calc(100dvh - 6rem);
       overflow-y: auto;
       border-inline-start: 1px solid var(--blog-color-border);
