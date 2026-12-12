@@ -21,8 +21,8 @@ Tailwind 通过 Vite 接入，入口是 `src/styles/global.css`。新增界面�
 ```
 ├── content/posts/            # 文章 Markdown
 ├── content/pages/about.md    # 关于页（`/about` 由 `[slug].astro` 生成）
-├── src/components/HomeFeed.astro # 首页列表（滚动加载更多）
-├── src/pages/feed/[page].json.ts # 首页分页 JSON（构建期静态）
+├── src/components/HomeFeed.astro # 文章列表和翻页导航
+├── src/pages/archive/[page].astro # 静态文章列表第 2 页起
 ├── src/styles/feed|post|chrome.css  # 列表/文章/顶栏样式（按需引入）
 ├── src/components|layouts|pages|utils/
 ├── public/images/         # 配图（生产走 CDN）
@@ -39,7 +39,7 @@ Tailwind 通过 Vite 接入，入口是 `src/styles/global.css`。新增界面�
 - **站内搜索**：顶栏打开 `/search`；Pagefind 在构建时索引已发布文章，浏览器按需下载索引
 - **全站**：年进度条、回到顶部、A7s 统计、RSS、sitemap、robots、OG/JSON-LD
 
-列表页（`/`、`/about`）不加载 Mermaid / 复制 / Photosuite；首页向下滚动时请求 `/feed/N.json` 追加列表。
+列表页和关于页不加载 Mermaid / 复制 / Photosuite；首页显示第 1 页；第 2 页起为 `/archive/{page}`，使用普通链接翻页，不需要 JavaScript。
 
 ## Frontmatter（节选）
 

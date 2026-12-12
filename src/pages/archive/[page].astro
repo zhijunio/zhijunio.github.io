@@ -1,0 +1,13 @@
+---
+import HomeFeed from "@/components/HomeFeed.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getArchiveStaticPaths } from "@/utils/postUtils";
+
+export const getStaticPaths = getArchiveStaticPaths;
+
+const feed = Astro.props;
+---
+
+<Layout title={`文章列表 · 第 ${feed.page} 页`}>
+  <HomeFeed {...feed} />
+</Layout>

@@ -4,9 +4,9 @@ import Layout from "@/layouts/Layout.astro";
 import { SITE } from "@/config";
 import { getHomeFeedPage } from "@/utils/postUtils";
 
-const { items, nextPage } = await getHomeFeedPage(1);
+const feed = await getHomeFeedPage();
 ---
 
 <Layout description={SITE.description}>
-  <HomeFeed items={items} nextPage={nextPage} />
+  <HomeFeed {...feed} />
 </Layout>

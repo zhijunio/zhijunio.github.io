@@ -3,13 +3,16 @@ import "@/styles/feed.css";
 import type { HomeFeedItem } from "@/utils/homeFeed";
 interface Props {
   items: HomeFeedItem[];
-  nextPage?: number | null;
+  page: number;
+  totalPages: number;
 }
 
-const { items, nextPage = null } = Astro.props;
+const { items, page, totalPages } = Astro.props;
+const pageHref = (number: number) => number === 1 ? "/" : `/archive/${number}`;
 ---
 
-<section aria-label="文章列表">
+<section aria-labelledby="article-list-heading">
+  <h1 id="article-list-heading" class="sr-only">文章列表</h1>
   <ol id="home-feed-list">
     {
       items.map(item => (
@@ -31,33 +34,20 @@ const { items, nextPage = null } = Astro.props;
   </ol>
 </section>
 
-<template id="home-feed-item-template">
-  <li>
-    <article>
-      <p class="home-feed-title">
-        <a href=""></a>
-      </p>
-      <p class="home-feed-meta">
-        <time datetime=""></time>
-      </p>
-      <p class="home-feed-desc" hidden></p>
-    </article>
-  </li>
-</template>
-
 {
-  nextPage !== null && (
-    <>
-      <div
-        id="home-feed-sentinel"
-        data-next-page={nextPage}
-        aria-hidden="true"
-      />
-      <p id="home-feed-status" class="home-feed-status" hidden />
-      <script>
-        import { initHomeFeedInfiniteScroll } from "@/utils/homeFeedScroll";
-        initHomeFeedInfiniteScroll();
-      </script>
-    </>
+  totalPages > 1 && (
+    <nav class="article-pagination" aria-label="文章分页">
+      {page > 1 && (
+        <a class="article-pagination-newer" href={pageHref(page - 1)} rel="prev">
+          <span aria-hidden="true">←</span> 上一页
+        </a>
+      )}
+      <span class="article-pagination-count">第 {page} / {totalPages} 页</span>
+      {page < totalPages && (
+        <a class="article-pagination-older" href={pageHref(page + 1)} rel="next">
+          下一页 <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </nav>
   )
 }

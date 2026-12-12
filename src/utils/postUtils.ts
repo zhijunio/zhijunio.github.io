@@ -8,8 +8,6 @@ import type { CollectionEntry } from "astro:content";
 import { SITE } from "@/config";
 import type { HomeFeedItem } from "@/utils/homeFeed";
 
-export type { HomeFeedItem };
-
 const SITE_TZ = SITE.timezone;
 const SCHEDULED_POST_MARGIN_MS = 15 * 60 * 1000;
 const DESC_MAX_LINES = 2;
@@ -151,33 +149,32 @@ function getFeedTotalPages(itemCount: number): number {
 
 function paginatePostsToFeed(posts: PostEntry[], page: number) {
   const totalPages = getFeedTotalPages(posts.length);
-  const safePage = Math.min(Math.max(page, 1), totalPages);
-  const start = (safePage - 1) * HOME_FEED_PAGE_SIZE;
+  const start = (page - 1) * HOME_FEED_PAGE_SIZE;
   return {
     items: posts.slice(start, start + HOME_FEED_PAGE_SIZE).map(toHomeFeedItem),
-    nextPage: safePage < totalPages ? safePage + 1 : null,
+    page,
+    totalPages,
   };
 }
 
-export async function getHomeFeedPage(page = 1) {
-  return paginatePostsToFeed(sortPosts(await getPosts()), page);
+export async function getHomeFeedPage() {
+  return paginatePostsToFeed(sortPosts(await getPosts()), 1);
 }
 
 export function postModifiedIso(entry: PostEntry): string {
   return new Date(entry.data.updated ?? entry.data.date).toISOString();
 }
 
-export async function getFeedJsonStaticPaths() {
+export async function getArchiveStaticPaths() {
   const posts = sortPosts(await getPosts());
   const totalPages = getFeedTotalPages(posts.length);
   if (totalPages <= 1) return [];
 
   return Array.from({ length: totalPages - 1 }, (_, index) => {
     const page = index + 2;
-    const { items, nextPage } = paginatePostsToFeed(posts, page);
     return {
       params: { page: String(page) },
-      props: { items, nextPage },
+      props: paginatePostsToFeed(posts, page),
     };
   });
 }
