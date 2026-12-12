@@ -143,7 +143,7 @@ export async function getPostStaticPaths() {
   }));
 }
 
-function getFeedTotalPages(itemCount: number): number {
+export function getFeedTotalPages(itemCount: number): number {
   return Math.max(1, Math.ceil(itemCount / HOME_FEED_PAGE_SIZE));
 }
 

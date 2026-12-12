@@ -1,6 +1,6 @@
 ---
 title: "关于我"
-description: 关于 ZhiJun：开发背景、正在使用的工具、联系方式，以及这个博客的更新记录。
+description: 关于 ZhiJun：个人介绍、联系方式、博客更新和收藏。
 ---
 
 ## 自我介绍
