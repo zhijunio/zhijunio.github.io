@@ -18,7 +18,8 @@ export interface Props {
   modDatetime?: Date | null;
 }
 
-const pathname = Astro.url.pathname.replace(/\.html?$/, "") || "/";
+const renderedPath = Astro.url.pathname.replace(/\.html?$/, "");
+const pathname = !renderedPath || renderedPath === "/index" ? "/" : renderedPath;
 
 const {
   title: titleProp,

@@ -134,22 +134,31 @@ import Layout from "@/layouts/Layout.astro";
     }
   }
 
-  function queueSearch(delay: number) {
-    window.clearTimeout(timer);
-    const currentRequest = ++request;
-    const query = input.value.trim();
+  function syncQueryUrl(query: string) {
     const url = new URL(location.href);
     if (query) url.searchParams.set("q", query);
     else url.searchParams.delete("q");
     if (url.href !== location.href)
       history.replaceState(history.state, "", url);
+  }
+
+  function queueSearch(delay: number) {
+    window.clearTimeout(timer);
+    const currentRequest = ++request;
+    const query = input.value.trim();
     visible = 0;
     resultSet = [];
     list.replaceChildren();
     more.hidden = true;
     status.textContent = query ? "正在搜索…" : "";
-    if (!query) return;
-    timer = window.setTimeout(() => void search(query, currentRequest), delay);
+    if (!query) {
+      syncQueryUrl("");
+      return;
+    }
+    timer = window.setTimeout(() => {
+      syncQueryUrl(query);
+      void search(query, currentRequest);
+    }, delay);
   }
 
   form.addEventListener("submit", event => {
@@ -204,10 +213,17 @@ import Layout from "@/layouts/Layout.astro";
     background: var(--blog-color-canvas);
   }
 
-  input {
+  input[type="search"] {
+    border-color: var(--blog-color-text-muted);
     flex: 1 1 13rem;
     min-width: 0;
     font-size: max(16px, var(--blog-font-size-base));
+  }
+
+  input[type="search"]:focus {
+    border-color: var(--blog-color-accent-hover);
+    outline: 2px solid var(--blog-color-accent-hover);
+    outline-offset: 2px;
   }
 
   button {
