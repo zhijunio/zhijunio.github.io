@@ -11,7 +11,7 @@ export const SITE = {
   description: "记录 AI、Java、物联网、运维、架构与笔记的博客",
   title: "ZhiJun Blog",
 
-  logo: "/images/avatar.webp",
+  logo: "/media/avatar-72.v1.webp",
 
   googleSiteVerification: "702mzR8WJvXKVdS3ergTkQEIWAMuwniGMAIeE6wPRhc",
   bingSiteVerification: "5995FAD202DE5A364D652266E4C4E0E0",
@@ -22,7 +22,6 @@ export const SITE = {
   timezone: "Asia/Shanghai",
 
   defaultOgImage: "/og.webp",
-
 } as const;
 
 /** 浏览器标签页 `<title>`：首页仅站点名，其余为「页面标题 | 站点名」。 */
