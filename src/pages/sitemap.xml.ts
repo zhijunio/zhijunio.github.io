@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { SITE } from "@/config";
 import { escapeXml } from "@/utils/escapeXml";
 import {
+  getFeedTotalPages,
   getPosts,
   getPostUrl,
   postModifiedIso,
@@ -9,18 +10,19 @@ import {
 } from "@/utils/postUtils";
 
 export const GET: APIRoute = async () => {
-  const sortedPosts = sortPosts(await getPosts());
-  const latest = sortedPosts[0]
-    ? postModifiedIso(sortedPosts[0])
-    : new Date().toISOString();
-
-  const urls = [
-    { path: "/", lastmod: latest, priority: "1.00" },
-    { path: "/about", lastmod: latest, priority: "0.80" },
-    ...sortedPosts.map(post => ({
+  const posts = sortPosts(await getPosts());
+  const urls: { path: string; lastmod?: string }[] = [
+    { path: "/" },
+    { path: "/about" },
+    ...Array.from(
+      { length: getFeedTotalPages(posts.length) - 1 },
+      (_, index) => ({
+        path: `/archive/${index + 2}`,
+      })
+    ),
+    ...posts.map(post => ({
       path: getPostUrl(post.data.slug),
       lastmod: postModifiedIso(post),
-      priority: "0.64",
     })),
   ];
 
@@ -28,10 +30,13 @@ export const GET: APIRoute = async () => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
   .map(
-    entry => `  <url>
-    <loc>${escapeXml(new URL(entry.path, SITE.website).toString())}</loc>
-    <lastmod>${entry.lastmod.replace("Z", "+00:00")}</lastmod>
-    <priority>${entry.priority}</priority>
+    ({ path, lastmod }) => `  <url>
+    <loc>${escapeXml(new URL(path, SITE.website).toString())}</loc>${
+      lastmod
+        ? `
+    <lastmod>${lastmod}</lastmod>`
+        : ""
+    }
   </url>`
   )
   .join("\n")}

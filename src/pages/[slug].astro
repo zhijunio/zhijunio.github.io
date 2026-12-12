@@ -18,12 +18,10 @@ const { title, description } = page.data;
 ---
 
 <Layout title={title} description={description}>
-  <section class="static-page" aria-label={title}>
-    <h1>关于</h1>
-    <article id="article">
-      <div class="page-content">
-        <Content />
-      </div>
-    </article>
-  </section>
+  <article class="static-page" aria-labelledby="page-title">
+    <h1 id="page-title">{title}</h1>
+    <div class="page-content" id="article">
+      <Content />
+    </div>
+  </article>
 </Layout>

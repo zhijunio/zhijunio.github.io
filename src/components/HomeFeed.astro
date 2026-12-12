@@ -18,9 +18,9 @@ const pageHref = (number: number) => number === 1 ? "/" : `/archive/${number}`;
       items.map(item => (
         <li>
           <article>
-            <p class="home-feed-title">
+            <h2 class="home-feed-title">
               <a href={item.href}>{item.title}</a>
-            </p>
+            </h2>
             <p class="home-feed-meta">
               <time datetime={item.dateIso}>{item.dateDisplay}</time>
             </p>

@@ -13,7 +13,7 @@ description: "记录博客从 Hugo 迁移到 Astro 的过程，以及基于 astr
 
 ## 如何统计
 
-为了和 [achuanya/astro-lhasa]((https://github.com/achuanya/astro-lhasa)) 做对比总结修改了哪些内容，我实际执行过的命令是这些：
+为了和 [achuanya/astro-lhasa](https://github.com/achuanya/astro-lhasa) 做对比总结修改了哪些内容，我实际执行过的命令是这些：
 
 1. 看本仓库的远程和分支
 
@@ -209,5 +209,5 @@ ls -la src/pages/posts 2>/dev/null || echo "No posts dir"
 - 首页默认 10 条，客户端分页加载更多
 - 添加对 Mermaid 图表 的支持
 - 参考[zdyxry.github.io](https://github.com/zdyxry/zdyxry.github.io)
-  ，添加[跑步](/running)页面（该页面样式同样做了一些调整）。跑步数据使用 [get_keep_data.py](https://github.com/zhijunio/zhijunio/blob/main/get_keep_data.py)
+  ，添加[跑步](https://run.zhijun.io/)页面（该页面样式同样做了一些调整）。跑步数据使用 [get_keep_data.py](https://github.com/zhijunio/zhijunio/blob/main/get_keep_data.py)
   从 Keep 读取跑步数据并生成与 Garmin 脚本兼容的 [running.json](https://github.com/zhijunio/zhijunio/blob/main/data/running.json)。

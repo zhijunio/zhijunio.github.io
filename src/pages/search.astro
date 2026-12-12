@@ -9,7 +9,7 @@ import Layout from "@/layouts/Layout.astro";
 >
   <section class="search-page" aria-labelledby="search-title">
     <h1 id="search-title">搜索文章</h1>
-    <form id="search-form" role="search" action="/search">
+    <form id="search-form" role="search" action="/search" hidden>
       <label for="search-query" class="sr-only">
         搜索文章标题和正文
       </label>
@@ -21,11 +21,8 @@ import Layout from "@/layouts/Layout.astro";
         autocomplete="off"
         maxlength="120"
         required
-        disabled
       />
-      <button type="submit" disabled>
-        搜索
-      </button>
+      <button type="submit">搜索</button>
     </form>
     <noscript>
       <p>
@@ -53,7 +50,6 @@ import Layout from "@/layouts/Layout.astro";
 
   const form = document.querySelector<HTMLFormElement>("#search-form")!;
   const input = document.querySelector<HTMLInputElement>("#search-query")!;
-  const submit = form.querySelector<HTMLButtonElement>("button")!;
   const status =
     document.querySelector<HTMLParagraphElement>("#search-status")!;
   const list = document.querySelector<HTMLOListElement>("#search-results")!;
@@ -178,12 +174,13 @@ import Layout from "@/layouts/Layout.astro";
   more.addEventListener("click", () => {
     const currentRequest = request;
     void loadMore(currentRequest).catch(() => {
-      if (currentRequest === request) showError();
+      if (currentRequest !== request) return;
+      more.disabled = false;
+      status.textContent = "暂时无法加载更多结果，请重试。";
     });
   });
 
-  input.disabled = false;
-  submit.disabled = false;
+  form.hidden = false;
   input.value =
     new URL(location.href).searchParams.get("q")?.slice(0, 120) ?? "";
   if (input.value.trim()) queueSearch(0);
@@ -195,7 +192,7 @@ import Layout from "@/layouts/Layout.astro";
     margin: var(--blog-space-xl) auto;
   }
 
-  form {
+  form:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
     gap: var(--blog-space-sm);

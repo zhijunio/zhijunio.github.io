@@ -37,8 +37,7 @@ body {
 }
 
 .skip-link {
-  @apply fixed inset-x-blog-gutter-compact top-[-100%] z-50 mx-auto w-max max-w-[calc(100%_-_2_*_var(--blog-space-page-gutter-compact))] rounded-b-[8px] bg-blog-accent px-blog-gutter py-blog-block font-medium text-blog-on-accent no-underline;
-  transition: top 0.2s ease-out;
+  @apply fixed inset-x-blog-gutter-compact top-[-100%] z-[110] mx-auto w-max max-w-[calc(100%_-_2_*_var(--blog-space-page-gutter-compact))] rounded-b-[8px] bg-blog-accent px-blog-gutter py-blog-block font-medium text-blog-on-accent no-underline;
 }
 
 .skip-link:focus-visible {
@@ -366,6 +365,10 @@ code {
   border-radius: 4px;
 }
 
+#main-content :is(.post-content, .page-content) a > code {
+  color: var(--blog-color-accent-hover);
+}
+
 /* Shiki 代码块 */
 #article .code-block-wrap {
   max-width: 100%;
@@ -612,7 +615,12 @@ mark {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--blog-color-text-muted) 50%, transparent) transparent;
+  scrollbar-color: color-mix(
+      in srgb,
+      var(--blog-color-text-muted) 50%,
+      transparent
+    )
+    transparent;
 }
 
 /* ================================

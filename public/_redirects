@@ -14,3 +14,7 @@
 /briefs  /  301
 /briefs/:slug  /posts/:slug  301
 /briefs/:slug/  /posts/:slug  301
+
+# 跑步统计已迁到独立站点
+/running  https://run.zhijun.io/  301
+/running/  https://run.zhijun.io/  301

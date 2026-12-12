@@ -102,7 +102,7 @@ const structuredData = isArticlePage
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="preconnect" href={CDN_ORIGIN} crossorigin />
+    {isArticlePage && <link rel="preconnect" href={CDN_ORIGIN} crossorigin />}
 
     <title>{documentTitle}</title>
     <meta name="description" content={fullDescription} />
@@ -189,7 +189,7 @@ const structuredData = isArticlePage
   <body class="flex min-h-screen flex-col">
     <a class="skip-link" href="#main-content">跳转到主要内容</a>
     <Header />
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <BackToTop />
