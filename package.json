@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "astro dev --host",
     "dev:clean": "rm -rf node_modules/.vite node_modules/.astro && astro dev --host",
-    "build": "astro build && node scripts/prune-dist-images.mjs",
+    "build": "astro build && node scripts/prune-dist-images.mjs && pagefind --site dist --glob \"posts/*.html\"",
     "tokens:generate": "node scripts/design-tokens.mjs",
     "tokens:check": "node scripts/design-tokens.mjs --check",
     "ci": "pnpm run tokens:check && pnpm run lint && pnpm run format && pnpm run check && pnpm run build",
@@ -41,6 +41,7 @@
     "eslint": "^10.0.0",
     "eslint-plugin-astro": "^3.0.0",
     "globals": "^17.0.0",
+    "pagefind": "1.6.0",
     "prettier": "^3.5.3",
     "prettier-plugin-astro": "^1.0.0",
     "sharp": "^0.35.0",

@@ -8,6 +8,7 @@ const pathname = Astro.url.pathname.replace(/\.html?$/, "") || "/";
 const isTagsPage = pathname === "/tags" || pathname.startsWith("/tags/");
 const isCategoriesPage =
   pathname === "/categories" || pathname.startsWith("/categories/");
+const isSearchPage = pathname.replace(/\/$/, "") === "/search";
 const isAboutPage = pathname === "/about" || pathname.startsWith("/about/");
 ---
 
@@ -28,6 +29,14 @@ const isAboutPage = pathname === "/about" || pathname.startsWith("/about/");
       <span class="site-title">{SITE.title}</span>
     </a>
     <ul class="nav-links">
+      <li>
+        <a
+          href="/search"
+          {...(isSearchPage ? { "aria-current": "page" as const } : {})}
+        >
+          搜索
+        </a>
+      </li>
       <li>
         <a
           href="/categories"

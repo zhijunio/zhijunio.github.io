@@ -36,6 +36,7 @@ Tailwind 通过 Vite 接入，入口是 `src/styles/global.css`。新增界面�
 - **Mermaid**：正文含 ` ```mermaid ` 时按需加载
 - **Photosuite**：正文含内联图时按需加载
 - **代码复制**：正文含围栏代码时按需加载
+- **站内搜索**：顶栏打开 `/search`；Pagefind 在构建时索引已发布文章，浏览器按需下载索引
 - **全站**：年进度条、回到顶部、A7s 统计、RSS、sitemap、robots、OG/JSON-LD
 
 列表页（`/`、`/about`）不加载 Mermaid / 复制 / Photosuite；首页向下滚动时请求 `/feed/N.json` 追加列表。
@@ -57,7 +58,8 @@ URL：`/{collection}/{slug}`（如 `/posts/my-slug`）。无全站 `/posts.html`
 
 ```bash
 pnpm dev
-pnpm build          # 构建并裁剪 dist/images
+pnpm build          # 构建、裁剪 dist/images 并生成搜索索引
+pnpm exec astro preview # 在本地测试搜索（先运行 pnpm build）
 pnpm ci             # lint + format + check + build（与 CI 一致）
 pnpm images:publish # 本地 webp + 同步 R2
 ```
