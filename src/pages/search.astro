@@ -114,9 +114,13 @@ import Layout from "@/layouts/Layout.astro";
     visible += next.length;
     more.hidden = visible >= resultSet.length;
     more.disabled = false;
-    status.textContent = resultSet.length
-      ? `共 ${resultSet.length} 条结果，已显示 ${visible} 条。`
-      : "没有找到匹配的文章。试试更短的关键词。";
+    if (resultSet.length) {
+      status.textContent = more.hidden
+        ? `共 ${resultSet.length} 条结果。`
+        : `共 ${resultSet.length} 条结果，已显示 ${visible} 条。`;
+    } else {
+      status.textContent = "没有找到匹配的文章。试试更短的关键词。";
+    }
     if (start > 0) list.children[start]?.querySelector("a")?.focus();
   }
 
@@ -187,6 +191,12 @@ import Layout from "@/layouts/Layout.astro";
     margin: var(--blog-space-xl) auto;
   }
 
+  #search-hint {
+    margin-block: var(--blog-space-xs) 0;
+    color: var(--blog-color-text-muted);
+    font-size: var(--blog-font-size-md);
+  }
+
   form {
     display: flex;
     flex-wrap: wrap;
@@ -220,11 +230,14 @@ import Layout from "@/layouts/Layout.astro";
   }
 
   #search-status {
+    margin-block: 0 var(--blog-space-xs);
     color: var(--blog-color-text-muted);
+    font-size: var(--blog-font-size-sm);
   }
 
   .search-results {
     list-style: none;
+    margin: 0 0 var(--blog-space-md);
     padding: 0;
   }
 
@@ -236,16 +249,23 @@ import Layout from "@/layouts/Layout.astro";
   .search-results :global(h2) {
     margin: 0;
     font-size: var(--blog-font-size-lg);
+    line-height: var(--blog-line-height-snug);
+    text-wrap: wrap;
     overflow-wrap: anywhere;
   }
 
   .search-results :global(p) {
     margin: var(--blog-space-xs) 0 0;
+    color: var(--blog-color-text-muted);
+    font-size: var(--blog-font-size-md);
+    line-height: var(--blog-line-height-normal);
     overflow-wrap: anywhere;
   }
 
   .search-results :global(mark) {
-    background: var(--blog-color-accent-soft);
-    color: inherit;
+    background: var(--blog-color-search-highlight);
+    color: var(--blog-color-text);
+    font-weight: inherit;
+    text-decoration: none;
   }
 </style>
