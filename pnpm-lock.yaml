@@ -192,8 +192,8 @@ importers:
         specifier: 4.0.20
         version: 4.0.20
       '@fancyapps/ui':
-        specifier: 6.1.8
-        version: 6.1.8
+        specifier: 6.1.15
+        version: 6.1.15
       astro:
         specifier: ^7.0.0
         version: 7.5.1(@astrojs/markdown-remark@7.4.0(supports-color@7.2.0))(@types/node@26.6.12)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -875,6 +875,9 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@fancyapps/ui@6.1.15':
+    resolution: {integrity: sha512-J1w/ZLhkXzMSHZ7Bg1iX7GFA/YkH/Ka+r2HIX4pchwu6PNalfyzzgxghhP92CWlbH4ssV8qYPJ/KQcdRW5TVVw==}
 
   '@fancyapps/ui@6.1.8':
     resolution: {integrity: sha512-Hrk1MX25ZTybW8PCf47ZT9nqV2/ilnXUH4QtJXm3TxTKSLVi1nHcq6ZMmtXgl2zHLr4uphiw+1bOz9yL81iSHA==}
@@ -4267,6 +4270,8 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@fancyapps/ui@6.1.15': {}
 
   '@fancyapps/ui@6.1.8': {}
 
