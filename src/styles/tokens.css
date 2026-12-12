@@ -1,0 +1,43 @@
+/* Generated from blog.tokens.json. Run pnpm tokens:generate to update. */
+:root {
+  --blog-color-accent: #1e6ef4;
+  --blog-color-accent-hover: #0b57d0;
+  --blog-color-accent-soft: #e8f1ff;
+  --blog-color-on-accent: #ffffff;
+  --blog-color-canvas: #ffffff;
+  --blog-color-heading: #1d1d1f;
+  --blog-color-text: #1d1d1f;
+  --blog-color-text-muted: #6e6e73;
+  --blog-color-surface-code: #f5f5f7;
+  --blog-color-surface-subtle: #f5f5f7;
+  --blog-color-border: rgb(0 0 0 / 0.08);
+  --blog-color-selection: #e8f1ff;
+  --blog-color-error: #e9152d;
+  --blog-color-warning: #c55300;
+  --blog-color-info: #0b57d0;
+  --blog-color-success: #008932;
+  --blog-layout-content-max: 960px;
+  --blog-space-page-gutter: 1.5rem;
+  --blog-space-page-gutter-compact: 1rem;
+  --blog-space-floating-control-offset: 1.25rem;
+  --blog-space-xs: 0.35rem;
+  --blog-space-sm: 0.55rem;
+  --blog-space-md: 0.75rem;
+  --blog-space-lg: 1.15rem;
+  --blog-space-xl: 1.65rem;
+  --blog-size-touch-target: 44px;
+  --blog-font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --blog-font-family-mono: "Fira Code", "SF Mono", Monaco, Inconsolata, ui-monospace, Menlo, Consolas, monospace;
+  --blog-font-size-xs: 0.75rem;
+  --blog-font-size-sm: 0.8125rem;
+  --blog-font-size-md: 0.9375rem;
+  --blog-font-size-base: 1rem;
+  --blog-font-size-lg: 1.125rem;
+  --blog-font-size-xl: 1.3125rem;
+  --blog-font-size-2xl: 1.5rem;
+  --blog-font-size-3xl: 1.625rem;
+  --blog-line-height-tight: 1.3;
+  --blog-line-height-snug: 1.4;
+  --blog-line-height-normal: 1.6;
+  --blog-line-height-relaxed: 1.7;
+}

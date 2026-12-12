@@ -1,0 +1,269 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "ZhiJun Blog: visual design tokens (DTCG 2025.10).",
+  "color": {
+    "$type": "color",
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.11764706, 0.43137255, 0.95686275]
+      }
+    },
+    "accent-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.04313725, 0.34117647, 0.81568627]
+      }
+    },
+    "accent-soft": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.90980392, 0.94509804, 1.0]
+      }
+    },
+    "on-accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0]
+      }
+    },
+    "canvas": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0]
+      }
+    },
+    "heading": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.11372549, 0.11372549, 0.12156863]
+      }
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.11372549, 0.11372549, 0.12156863]
+      }
+    },
+    "text-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.43137255, 0.43137255, 0.45098039]
+      }
+    },
+    "surface-code": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.96078431, 0.96078431, 0.96862745]
+      }
+    },
+    "surface-subtle": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.96078431, 0.96078431, 0.96862745]
+      }
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0, 0],
+        "alpha": 0.08
+      }
+    },
+    "selection": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.90980392, 0.94509804, 1.0]
+      }
+    },
+    "error": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.91372549, 0.08235294, 0.17647059]
+      }
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.77254902, 0.3254902, 0.0]
+      }
+    },
+    "info": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.04313725, 0.34117647, 0.81568627]
+      }
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.5372549, 0.19607843]
+      }
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "content-max": {
+      "$value": {
+        "value": 960,
+        "unit": "px"
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "page-gutter": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "page-gutter-compact": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "floating-control-offset": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 0.35,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.55,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.15,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.65,
+        "unit": "rem"
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "touch-target": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "PingFang SC",
+        "Hiragino Sans GB",
+        "Noto Sans CJK SC",
+        "Microsoft YaHei",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "Fira Code",
+        "SF Mono",
+        "Monaco",
+        "Inconsolata",
+        "ui-monospace",
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ]
+    }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 0.8125,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 0.9375,
+        "unit": "rem"
+      }
+    },
+    "base": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1.3125,
+        "unit": "rem"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 1.625,
+        "unit": "rem"
+      }
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "tight": {
+      "$value": 1.3
+    },
+    "snug": {
+      "$value": 1.4
+    },
+    "normal": {
+      "$value": 1.6
+    },
+    "relaxed": {
+      "$value": 1.7
+    }
+  }
+}

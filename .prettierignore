@@ -20,3 +20,6 @@ src/components/YearProgress.astro
 !.prettierrc
 !eslint.config.js
 !README.md
+
+# Generated from the DTCG source by pnpm tokens:generate
+src/styles/tokens.css
