@@ -2,8 +2,6 @@
 title: "ThingsBoard OAuth2 登录源码解析：新手从授权码到平台 JWT"
 date: 2026-10-27 14:00:00+08:00
 slug: thingsboard-oauth2-login-source
-category: iot
-tags: [ "thingsboard", "oauth2", "spring-security" ]
 description: "从管理配置、授权码回调到用户映射和 ThingsBoard JWT，带新手读懂 ThingsBoard 的 OAuth2 登录实现。"
 ---
 

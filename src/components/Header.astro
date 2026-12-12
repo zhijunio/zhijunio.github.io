@@ -5,9 +5,6 @@ import { siteImageHref } from "@/utils/blogImages";
 
 const logoSrc = SITE.logo?.trim() ? siteImageHref(SITE.logo.trim()) : "";
 const pathname = Astro.url.pathname.replace(/\.html?$/, "") || "/";
-const isTagsPage = pathname === "/tags" || pathname.startsWith("/tags/");
-const isCategoriesPage =
-  pathname === "/categories" || pathname.startsWith("/categories/");
 const isSearchPage = pathname.replace(/\/$/, "") === "/search";
 const isAboutPage = pathname === "/about" || pathname.startsWith("/about/");
 ---
@@ -35,22 +32,6 @@ const isAboutPage = pathname === "/about" || pathname.startsWith("/about/");
           {...(isSearchPage ? { "aria-current": "page" as const } : {})}
         >
           搜索
-        </a>
-      </li>
-      <li>
-        <a
-          href="/categories"
-          {...(isCategoriesPage ? { "aria-current": "page" as const } : {})}
-        >
-          分类
-        </a>
-      </li>
-      <li>
-        <a
-          href="/tags"
-          {...(isTagsPage ? { "aria-current": "page" as const } : {})}
-        >
-          标签
         </a>
       </li>
       <li>

@@ -2,8 +2,6 @@
 title: "mattpocock/skills：它在管的不是提示词，而是做事顺序"
 date: 2026-05-15 16:50:00+08:00
 slug: mattpocock-skills-guide
-category: ai
-tags: [ "agent" ]
 draft: false
 description: "它为什么会比一大段 prompt 更稳，不在模型更会写，而在先把需求、测试、排障这些顺序排好。"
 ---

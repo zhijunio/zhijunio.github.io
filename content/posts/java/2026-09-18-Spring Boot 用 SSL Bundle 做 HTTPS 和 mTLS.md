@@ -2,8 +2,6 @@
 title: "Spring Boot 用 SSL Bundle 做 HTTPS 和 mTLS"
 date: 2026-09-18 08:00:00+08:00
 slug: spring-boot-ssl-bundle-mtls
-category: java
-tags: [ "spring-boot", "tls" ]
 description: "用 SSL Bundle 为嵌入式 Tomcat 配置 HTTPS 与 mTLS。覆盖 PEM、JKS、RestClient 与基于证书 CN 的 X.509 授权。基于 Spring Boot 4.1.1。"
 ---
 

@@ -2,8 +2,6 @@
 title: "Claude Code 与 Codex 自查开发环境：补齐 AI 协作工具链"
 date: 2026-03-30 12:50:00+08:00
 slug: what-tools-it-needs-for-claude-codex
-category: ai
-tags: [ "claude" ]
 draft: false
 description: "让 Claude Code 与 Codex 自查本机开发环境：对比二者给出的缺失工具清单，并补齐 ripgrep、fd、fzf 等与 AI 协作相关的 CLI 工具链。"
 ---

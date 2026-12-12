@@ -2,8 +2,6 @@
 title: "Spring Boot 2.5.8 接入 Nacos 1.3.0 配置中心：3 种方案"
 date: 2025-10-10 08:00:00+08:00
 slug: "spring-boot-2.5.8-nacos-1.3.0-config-center-integration-guide"
-category: java
-tags: [ "spring-boot" ]
 description: "详细介绍Spring Boot 2.5.8单体应用接入Nacos 1.3.0配置中心的三种技术方案，包括升级Spring Boot版本、降级Spring Boot版本和使用注解方式配置，提供完整的Maven依赖配置和代码示例。"
 ---
 

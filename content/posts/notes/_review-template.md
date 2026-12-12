@@ -2,8 +2,6 @@
 title: "YYYY-MM-DD｜【短标题，与文件名呼应】"
 date: YYYY-MM-DD 10:00:00+08:00
 slug: "YYYYMMDD-review"
-tags: []
-category: notes
 draft: true
 description: "【一句话 SEO：周期 + 本周亮点 + 可选数据关键词】"
 ---
