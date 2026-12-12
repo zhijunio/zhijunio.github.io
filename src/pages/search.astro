@@ -138,6 +138,11 @@ import Layout from "@/layouts/Layout.astro";
     window.clearTimeout(timer);
     const currentRequest = ++request;
     const query = input.value.trim();
+    const url = new URL(location.href);
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    if (url.href !== location.href)
+      history.replaceState(history.state, "", url);
     visible = 0;
     resultSet = [];
     list.replaceChildren();
@@ -149,11 +154,6 @@ import Layout from "@/layouts/Layout.astro";
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const url = new URL(location.href);
-    const query = input.value.trim();
-    if (query) url.searchParams.set("q", query);
-    else url.searchParams.delete("q");
-    history.replaceState(null, "", url);
     queueSearch(0);
   });
 

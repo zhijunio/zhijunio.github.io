@@ -9,14 +9,14 @@ import {
   resolveBlogImageRef,
 } from "@/utils/postUtils";
 import { siteImageHref } from "@/utils/blogImages";
+import { getPostCoverSize } from "@/utils/postCoverSize";
 const { post } = Astro.props;
 const { title, date, updated, cover, slug } = post.data;
 const created = formatFeedDate(date);
 
-const coverSrc = (() => {
-  const path = resolveBlogImageRef(cover, slug);
-  return path ? siteImageHref(path) : undefined;
-})();
+const coverPath = resolveBlogImageRef(cover, slug);
+const coverSrc = coverPath ? siteImageHref(coverPath) : undefined;
+const coverSize = coverPath ? await getPostCoverSize(coverPath) : undefined;
 
 const { Content } = await render(post);
 const body = post.body ?? "";
@@ -40,6 +40,8 @@ const body = post.body ?? "";
         <img
           id="post-cover"
           src={coverSrc}
+          width={coverSize?.width}
+          height={coverSize?.height}
           alt={`${title} — 封面`}
           fetchpriority="high"
           decoding="async"

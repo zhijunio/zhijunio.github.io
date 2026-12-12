@@ -71,16 +71,16 @@
   white-space: nowrap;
 }
 
-.site-header .nav-links a:hover,
-.site-header .nav-links a[aria-current="page"] {
+.site-header .nav-links a:hover {
   color: var(--blog-color-accent);
 }
 
 .site-header .nav-links a[aria-current="page"] {
+  color: var(--blog-color-accent-hover);
   font-weight: 600;
   background: var(--blog-color-accent-soft);
   border-radius: 4px;
-  text-decoration: underline 2px var(--blog-color-accent);
+  text-decoration: underline 2px var(--blog-color-accent-hover);
   text-underline-offset: 0.3em;
 }
 
