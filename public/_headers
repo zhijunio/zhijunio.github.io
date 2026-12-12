@@ -21,3 +21,7 @@
 
 /sitemap.xml
   Cache-Control: public, max-age=3600, must-revalidate
+
+# 搜索入口和索引每次构建同时更新，避免引用旧的索引分片。
+/pagefind/*
+  Cache-Control: public, max-age=0, must-revalidate

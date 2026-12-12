@@ -37,8 +37,8 @@ const body = post.body ?? "";
   modDatetime={updated}
 >
   <ArticleExtras body={body} hasCover={Boolean(coverSrc)} />
-  <article id="article">
-    <h1>{title}</h1>
+  <article id="article" data-pagefind-body>
+    <h1 data-pagefind-meta="title">{title}</h1>
     <p class="post-meta">
       <time datetime={created.iso}>{created.display}</time>
       <a class="post-category" href={categoryPath(category)}>

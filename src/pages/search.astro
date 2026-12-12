@@ -1,0 +1,271 @@
+---
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="搜索"
+  description="搜索博客文章标题和正文"
+  robots="noindex,follow"
+>
+  <section class="search-page" aria-labelledby="search-title">
+    <h1 id="search-title">搜索文章</h1>
+    <p id="search-hint">
+      输入中文或技术关键词，例如「反向代理」或「Spring Security」。
+    </p>
+    <form id="search-form" role="search" action="/search">
+      <label for="search-query" class="sr-only">
+        搜索文章标题和正文
+      </label>
+      <input
+        id="search-query"
+        type="search"
+        name="q"
+        placeholder="搜索文章标题和正文"
+        aria-describedby="search-hint"
+        autocomplete="off"
+        maxlength="120"
+        required
+        disabled
+      />
+      <button type="submit" disabled>
+        搜索
+      </button>
+    </form>
+    <noscript>
+      <p>
+        全文搜索需要 JavaScript。你也可以按<a href="/categories">分类</a>或
+        <a href="/tags">标签</a>浏览。
+      </p>
+    </noscript>
+    <p id="search-status" role="status"></p>
+    <ol id="search-results" class="search-results"></ol>
+    <button id="search-more" type="button" hidden>
+      显示更多结果
+    </button>
+  </section>
+</Layout>
+
+<script>
+  type ResultData = {
+    url: string;
+    meta: { title?: string };
+    excerpt: string;
+  };
+  type SearchResult = { data: () => Promise<ResultData> };
+  type Pagefind = {
+    search: (query: string) => Promise<{ results: SearchResult[] }>;
+  };
+
+  const form = document.querySelector<HTMLFormElement>("#search-form")!;
+  const input = document.querySelector<HTMLInputElement>("#search-query")!;
+  const submit = form.querySelector<HTMLButtonElement>("button")!;
+  const status =
+    document.querySelector<HTMLParagraphElement>("#search-status")!;
+  const list = document.querySelector<HTMLOListElement>("#search-results")!;
+  const more = document.querySelector<HTMLButtonElement>("#search-more")!;
+  const parser = new DOMParser();
+  const pageSize = 10;
+  let index: Promise<Pagefind> | undefined;
+  let resultSet: SearchResult[] = [];
+  let visible = 0;
+  let request = 0;
+  let timer: number | undefined;
+
+  function showError() {
+    more.hidden = true;
+    status.textContent = "暂时无法搜索，请重试，或使用分类和标签浏览。";
+  }
+
+  async function loadMore(currentRequest: number) {
+    more.disabled = true;
+    const start = visible;
+    const next = await Promise.all(
+      resultSet.slice(start, start + pageSize).map(result => result.data())
+    );
+    if (currentRequest !== request) return;
+
+    const items = document.createDocumentFragment();
+    for (const item of next) {
+      const url = new URL(item.url, location.origin);
+      if (url.origin !== location.origin || !url.pathname.startsWith("/posts/"))
+        continue;
+
+      const row = document.createElement("li");
+      const heading = document.createElement("h2");
+      const link = document.createElement("a");
+      const excerpt = document.createElement("p");
+      link.href = url.pathname.replace(/\.html$/, "");
+      link.textContent = item.meta.title ?? url.pathname;
+      const snippet = parser.parseFromString(item.excerpt, "text/html").body;
+      for (const node of snippet.childNodes) {
+        if (node.nodeName === "MARK") {
+          const mark = document.createElement("mark");
+          mark.textContent = node.textContent;
+          excerpt.append(mark);
+        } else {
+          excerpt.append(document.createTextNode(node.textContent ?? ""));
+        }
+      }
+      heading.append(link);
+      row.append(heading, excerpt);
+      items.append(row);
+    }
+    list.append(items);
+    visible += next.length;
+    more.hidden = visible >= resultSet.length;
+    more.disabled = false;
+    if (resultSet.length) {
+      status.textContent = more.hidden
+        ? `共 ${resultSet.length} 条结果。`
+        : `共 ${resultSet.length} 条结果，已显示 ${visible} 条。`;
+    } else {
+      status.textContent = "没有找到匹配的文章。试试更短的关键词。";
+    }
+    if (start > 0) list.children[start]?.querySelector("a")?.focus();
+  }
+
+  async function search(query: string, currentRequest: number) {
+    try {
+      const modulePath = "/pagefind/pagefind.js";
+      index ??= import(/* @vite-ignore */ modulePath);
+      const pagefind = await index;
+      const { results } = await pagefind.search(query);
+      if (currentRequest !== request) return;
+      resultSet = results;
+      await loadMore(currentRequest);
+    } catch {
+      index = undefined;
+      if (currentRequest === request) showError();
+    }
+  }
+
+  function queueSearch(delay: number) {
+    window.clearTimeout(timer);
+    const currentRequest = ++request;
+    const query = input.value.trim();
+    visible = 0;
+    resultSet = [];
+    list.replaceChildren();
+    more.hidden = true;
+    status.textContent = query ? "正在搜索…" : "";
+    if (!query) return;
+    timer = window.setTimeout(() => void search(query, currentRequest), delay);
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const url = new URL(location.href);
+    const query = input.value.trim();
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+    queueSearch(0);
+  });
+
+  input.addEventListener("input", event => {
+    if ((event as InputEvent).isComposing) {
+      window.clearTimeout(timer);
+      ++request;
+      return;
+    }
+    queueSearch(250);
+  });
+  input.addEventListener("compositionend", () => queueSearch(250));
+  more.addEventListener("click", () => {
+    const currentRequest = request;
+    void loadMore(currentRequest).catch(() => {
+      if (currentRequest === request) showError();
+    });
+  });
+
+  input.disabled = false;
+  submit.disabled = false;
+  input.value =
+    new URL(location.href).searchParams.get("q")?.slice(0, 120) ?? "";
+  if (input.value.trim()) queueSearch(0);
+</script>
+
+<style>
+  .search-page {
+    max-width: 42rem;
+    margin: var(--blog-space-xl) auto;
+  }
+
+  #search-hint {
+    margin-block: var(--blog-space-xs) 0;
+    color: var(--blog-color-text-muted);
+    font-size: var(--blog-font-size-md);
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--blog-space-sm);
+    margin-block: var(--blog-space-lg);
+  }
+
+  input,
+  button {
+    min-height: var(--blog-size-touch-target);
+    padding: var(--blog-space-xs) var(--blog-space-md);
+    border: 1px solid var(--blog-color-text-muted);
+    border-radius: 0.35rem;
+    font: inherit;
+    color: var(--blog-color-text);
+    background: var(--blog-color-canvas);
+  }
+
+  input {
+    flex: 1 1 13rem;
+    min-width: 0;
+    font-size: max(16px, var(--blog-font-size-base));
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:hover:not(:disabled) {
+    background: var(--blog-color-accent-soft);
+  }
+
+  #search-status {
+    margin-block: 0 var(--blog-space-xs);
+    color: var(--blog-color-text-muted);
+    font-size: var(--blog-font-size-sm);
+  }
+
+  .search-results {
+    list-style: none;
+    margin: 0 0 var(--blog-space-md);
+    padding: 0;
+  }
+
+  .search-results :global(li) {
+    border-top: 1px solid var(--blog-color-border);
+    padding-block: var(--blog-space-md);
+  }
+
+  .search-results :global(h2) {
+    margin: 0;
+    font-size: var(--blog-font-size-lg);
+    line-height: var(--blog-line-height-snug);
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .search-results :global(p) {
+    margin: var(--blog-space-xs) 0 0;
+    color: var(--blog-color-text-muted);
+    font-size: var(--blog-font-size-md);
+    line-height: var(--blog-line-height-normal);
+    overflow-wrap: anywhere;
+  }
+
+  .search-results :global(mark) {
+    background: var(--blog-color-search-highlight);
+    color: var(--blog-color-text);
+    font-weight: inherit;
+    text-decoration: none;
+  }
+</style>
