@@ -6,7 +6,7 @@
 /posts/:year/:month/:day/:slug  /posts/:slug  301
 /posts/:year/:month/:day/:slug/  /posts/:slug  301
 
-# 首页已改为滚动加载，旧分页 URL 回首页
+# 历史 /page 路由仍返回首页；当前文章分页使用 /archive
 /page/:page  /  301
 /page/:page/  /  301
 

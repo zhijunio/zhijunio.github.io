@@ -588,18 +588,6 @@ mark {
   text-underline-offset: 2px;
 }
 
-.home-feed-status[data-tone="info"] {
-  color: var(--blog-color-info);
-}
-
-.home-feed-status[data-tone="success"] {
-  color: var(--blog-color-success);
-}
-
-.home-feed-status[data-tone="error"] {
-  color: var(--blog-color-error);
-}
-
 /* ================================
    滚动条
    ================================ */
