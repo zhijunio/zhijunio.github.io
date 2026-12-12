@@ -2,8 +2,6 @@
 title: "Superpowers：为什么它总想先拦住你"
 date: 2026-04-28 09:55:00+08:00
 slug: superpowers-discipline-ai-coding
-category: ai
-tags: [ "agent" ]
 draft: false
 description: "为什么 Superpowers 总要先拦你去 brainstorming、spec、plan、review。它在管的不是某一步，而是整条开发顺序。"
 ---

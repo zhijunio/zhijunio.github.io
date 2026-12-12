@@ -2,8 +2,6 @@
 title: "agentic-expense-manager：Spring Boot Agentic 开发脚手架"
 date: 2026-05-19 14:20:00+08:00
 slug: agentic-expense-manager-learning-guide
-category: ai
-tags: [ "agent", "spring-boot" ]
 draft: false
 description: "sivaprasadreddy/agentic-expense-manager 不是成品记账 App，而是 Spring Boot 4 + Modulith + 29 条 UC 需求清单的 Agent 试验场。本文按目录拆解每个文件能学什么，并归纳八类学习维度。"
 ---

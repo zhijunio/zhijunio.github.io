@@ -14,17 +14,15 @@
 
 - 项目使用 Astro、TypeScript、pnpm 和静态站点生成。Astro 配置未启用服务端 adapter。
 - 页面位于 `src/pages/`，全站 HTML 模板位于 `src/layouts/Layout.astro`，文章模板位于 `src/layouts/PostDetails.astro`。
-- 文章 Markdown 位于 `content/posts/`，按 `ai`、`java`、`iot`、`ops`、`arch`、`notes` 子目录整理。
+- 文章 Markdown 位于 `content/posts/`。
 - 关于页 Markdown 位于 `content/pages/`。公开页面由 Astro 在构建时生成。
 - 图片源文件位于 `public/images/{slug}/`。生产环境图片使用 `https://cos.zhijun.io/images/`。
-- 内容使用 `src/content.config.ts` 中的 schema 校验。文章需要 `title`、`date`、`slug` 和受控 `category`。文章可设置 `description`、`updated`、`draft`、`cover` 和 `tags`。
+- 内容使用 `src/content.config.ts` 中的 schema 校验。文章需要 `title`、`date`和 `slug`。文章可设置 `description`、`updated`、`draft`和 `cover`。
 
 ## 文章与路由
 
 - 文章 URL 使用 `/posts/{slug}`。文章 slug 来自 frontmatter，不由文件名决定。
-- 文章分类由 frontmatter 的 `category` 决定，并与文章所在子目录一致。
 - 只发布非草稿且发布时间已到的文章。未来发布时间保留在内容集合中，不显示在公开文章列表。
-- 标签使用文章 frontmatter 的 `tags`。分类和标签索引及详情页位于 `/categories`、`/categories/{category}`、`/tags` 和 `/tags/{tag}`。
 - 首页显示文章列表。向下滚动时，浏览器加载构建时生成的 `/feed/{page}.json`。
 - RSS、sitemap 和 robots 文件由 `src/pages/` 下的 Astro 路由生成。
 
@@ -50,7 +48,7 @@
 
 ## 视觉与内容约定
 
-- 延续现有简洁布局、CSS 变量、组件和页面导航。不要恢复已移除的页脚、目录、相关文章、分享按钮、文章上下篇导航、站内搜索、主题切换或 Giscus，除非用户明确要求。
+- 延续现有简洁布局、CSS 变量、组件和页面导航。不要恢复已移除的页脚、目录、相关文章、分享按钮、文章上下篇导航、分类和标签、主题切换或 Giscus，除非用户明确要求。
 - 保留年进度条。
 - 文章封面使用 WebP，文件放在 `public/images/{slug}/`。
 - 生图过程记录放在 `.baoyu-skills/.../artifacts/` 或其他非文章内容目录。文章只引用最终资源。

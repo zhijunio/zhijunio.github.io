@@ -2,8 +2,6 @@
 title: "从零实现 Spring Security 7 MFA：一步步接入第二因子"
 date: 2026-10-27 14:10:00+08:00
 slug: spring-security-7-mfa-tutorial
-category: java
-tags: [ "spring-security", "mfa" ]
 description: "从一个 Spring Boot Web 项目开始，逐步接入 Spring Security 7 MFA 因子、第二因子校验、接口授权和近期重新验证。"
 ---
 

@@ -2,8 +2,6 @@
 title: "Spring Boot 4 接入 gRPC"
 date: 2026-09-17 15:45:00+08:00
 slug: spring-boot-grpc
-category: java
-tags: [ "spring-boot", "grpc" ]
 description: "Spring Boot 4 已经能接 gRPC。4.0 还要单独引入 Spring gRPC，到 4.1 自动配置才进 Spring Boot。这篇按 4.1.1 写服务端、客户端、测试和 LGTM，并补充 Reactor、Native、安全和 Servlet 同端口。"
 ---
 

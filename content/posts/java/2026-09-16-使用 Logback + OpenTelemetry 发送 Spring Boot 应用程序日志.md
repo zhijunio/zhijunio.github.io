@@ -2,8 +2,6 @@
 title: "使用 Logback + OpenTelemetry (OTLP) 发送 Spring Boot 应用程序日志"
 date: 2026-09-16 14:00:00+08:00
 slug: spring-boot-logback-otlp-logs
-category: java
-tags: [ "spring-boot", "opentelemetry", "logback" ]
 description: "Spring Boot 通过 Logback 把日志用 OTLP 发出去。官方 Appender 还是 α，这里用 otel-logs-autoconfigure，Boot 4 和 3.5 的配置不一样。"
 ---
 

@@ -2,8 +2,6 @@
 title: "Ubuntu VPS 自托管服务部署指南：系统初始化、Docker 与 Nginx"
 date: 2026-12-10 08:00:00+08:00
 slug: "ubuntu-vps-docker-nginx"
-category: ops
-tags: [ "docker", "nginx", "mise" ]
 cover: "cover.webp"
 description: "使用 Ubuntu 24.04 LTS 初始化 VPS，配置 SSH、Fail2ban、Swap、mise、Docker、Nginx 和 HTTPS。"
 ---

@@ -2,8 +2,6 @@
 title: "使用 Datasource Micrometer 观测 Spring Boot 的 JDBC"
 date: 2026-09-16 15:00:00+08:00
 slug: spring-boot-jdbc-datasource-micrometer
-category: java
-tags: [ "spring-boot", "opentelemetry" ]
 description: "Datasource Micrometer 给 JDBC 打 Observation：Trace、Metrics、慢查询。Boot 4 用 2.x，Boot 3.5 用 1.x。生产开 Trace 和指标，不要默认把带参数的 SQL 全量打出去。"
 ---
 

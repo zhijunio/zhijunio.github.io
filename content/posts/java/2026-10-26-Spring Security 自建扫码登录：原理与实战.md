@@ -2,8 +2,6 @@
 title: "从原理到代码：使用 Spring Security 实现自建扫码登录"
 date: 2026-10-26 10:00:00+08:00
 slug: spring-security-qr-login
-category: java
-tags: [ "spring-security", "oauth2" ]
 description: "从扫码登录的状态流转与安全边界出发，使用 Spring Initializr 和 Spring Security 实现自建扫码登录，并演示扫码前后登录模拟 APP 的两种流程。"
 ---
 

@@ -1,6 +1,6 @@
 # ZhiJun Blog
 
-基于 **Astro 7** 的静态技术博客（中文），文章在 `content/posts/`（`ai/`、`java/`、`iot/`、`ops/`、`arch/`、`notes/` 子目录与 `category` 一致，路由统一为 `/posts/{slug}`）。
+基于 **Astro 7** 的静态技术博客（中文），文章放在 `content/posts/`，路由统一为 `/posts/{slug}`。
 
 ## 技术栈
 
@@ -19,7 +19,7 @@ Tailwind 通过 Vite 接入，入口是 `src/styles/global.css`。新增界面�
 ## 目录结构
 
 ```
-├── content/posts/            # 文章（子目录可选，仅分类）
+├── content/posts/            # 文章 Markdown
 ├── content/pages/about.md    # 关于页（`/about` 由 `[slug].astro` 生成）
 ├── src/components/HomeFeed.astro # 首页列表（滚动加载更多）
 ├── src/pages/feed/[page].json.ts # 首页分页 JSON（构建期静态）

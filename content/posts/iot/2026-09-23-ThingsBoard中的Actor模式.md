@@ -2,8 +2,6 @@
 title: "ThingsBoard 源码分析：Actor 模式的使用背景与实现方式"
 date: 2026-09-23 08:00:00+08:00
 slug: thingsboard-actor-model
-category: iot
-tags: [ "thingsboard" ]
 description: "结合 ThingsBoard 源码，理解 Actor 模式适合解决的问题，以及 App、Tenant、Device 和 Rule Chain Actor 如何协作。"
 ---
 

@@ -2,8 +2,6 @@
 title: "ThingsBoard OAuth2 登录实现：配置与源码解析"
 date: 2025-06-06 08:00:00+08:00
 slug: oauth2-client-login-in-thingsboard
-category: iot
-tags: [ "thingsboard", "oauth2" ]
 description: "结合后台配置与源码实现，分析 ThingsBoard 中 OAuth2 登录功能的配置方式与整体实现流程。"
 ---
 

@@ -39,11 +39,6 @@
 }
 
 #article > .post-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: baseline;
-  gap: var(--blog-space-xs) 0.65rem;
   margin: 0 0 var(--blog-space-lg);
   color: var(--blog-color-text-muted);
   font-size: var(--blog-font-size-sm);
@@ -53,27 +48,6 @@
 #article > .post-meta time {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-#article > .post-meta .post-tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: inherit;
-}
-
-#article > .post-meta .post-category,
-#article > .post-meta .post-tag {
-  color: var(--blog-color-text-muted);
-  text-decoration: none;
-}
-
-#article > .post-meta .post-category {
-  font-weight: 600;
-}
-
-#article > .post-meta .post-category:hover,
-#article > .post-meta .post-tag:hover {
-  color: var(--blog-color-accent);
 }
 
 #main-content .post-content :where(h2, h3, h4) {
