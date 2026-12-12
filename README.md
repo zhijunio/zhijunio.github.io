@@ -33,6 +33,7 @@ Tailwind 通过 Vite 接入，入口是 `src/styles/global.css`。新增界面�
 ## 文章能力
 
 - **Markdown + Shiki**（`SHIKI_LANGS` 裁剪）
+- **文章大纲**：正文有至少 3 个二级或三级标题时显示；浏览器宽度至少 1440px 时显示在正文右侧留白，不改变正文宽度；窄屏可展开并跳转到对应小节
 - **Mermaid**：正文含 ` ```mermaid ` 时按需加载
 - **Photosuite**：正文含内联图时按需加载
 - **代码复制**：正文含围栏代码时按需加载

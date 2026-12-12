@@ -3,6 +3,7 @@ import "@/styles/post.css";
 import { render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import ArticleExtras from "@/components/ArticleExtras.astro";
+import ArticleOutline from "@/components/ArticleOutline.astro";
 import {
   formatFeedDate,
   getEntryDescription,
@@ -26,7 +27,7 @@ const coverSrc = (() => {
   return path ? siteImageHref(path) : undefined;
 })();
 
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const body = post.body ?? "";
 ---
 
@@ -69,8 +70,10 @@ const body = post.body ?? "";
       )
     }
 
-    <div class="post-content">
-      <Content />
-    </div>
+    <ArticleOutline headings={headings}>
+      <div class="post-content">
+        <Content />
+      </div>
+    </ArticleOutline>
   </article>
 </Layout>

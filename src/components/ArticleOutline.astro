@@ -1,0 +1,113 @@
+---
+import type { MarkdownHeading } from "astro";
+import ArticleOutlineLinks from "./ArticleOutlineLinks.astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const headings = Astro.props.headings.filter(
+  heading => (heading.depth === 2 || heading.depth === 3) && heading.slug
+);
+const sections: { heading: MarkdownHeading; children: MarkdownHeading[] }[] =
+  [];
+let currentSection: (typeof sections)[number] | undefined;
+
+for (const heading of headings) {
+  if (heading.depth === 2) {
+    currentSection = { heading, children: [] };
+    sections.push(currentSection);
+  } else if (currentSection) {
+    currentSection.children.push(heading);
+  } else {
+    sections.push({ heading, children: [] });
+  }
+}
+---
+
+{headings.length >= 3 ? (
+  <div class="article-with-outline">
+    <details class="article-outline" data-pagefind-ignore="all">
+      <summary>文章大纲</summary>
+      <ArticleOutlineLinks sections={sections} />
+    </details>
+    <aside class="article-outline-sidebar" data-pagefind-ignore="all">
+      <p>文章大纲</p>
+      <ArticleOutlineLinks sections={sections} />
+    </aside>
+    <div class="article-reading">
+      <slot />
+    </div>
+  </div>
+) : (
+  <slot />
+)}
+
+<style>
+  .article-outline {
+    margin-block: var(--blog-space-lg) var(--blog-space-xl);
+    border: 1px solid var(--blog-color-border);
+    border-radius: 0.5rem;
+    background: var(--blog-color-surface-subtle);
+  }
+
+  summary {
+    min-height: var(--blog-size-touch-target);
+    padding: var(--blog-space-sm) var(--blog-space-md);
+    color: var(--blog-color-heading);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--blog-color-accent);
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+
+  .article-outline-sidebar {
+    display: none;
+  }
+
+  /* Keep the reading column aligned with the header; use the outer gutter. */
+  @media (min-width: 90rem) {
+    :global(#main-content:has(.article-with-outline)) {
+      overflow: visible;
+    }
+
+    .article-with-outline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 0;
+      align-items: start;
+    }
+
+    .article-outline {
+      display: none;
+    }
+
+    .article-reading {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+
+    .article-outline-sidebar {
+      position: sticky;
+      top: 4.75rem;
+      grid-area: 1 / 2;
+      display: block;
+      inline-size: 13.5rem;
+      margin-inline-start: var(--blog-space-page-gutter);
+      max-height: calc(100dvh - 6rem);
+      overflow-y: auto;
+      border-inline-start: 1px solid var(--blog-color-border);
+      padding: var(--blog-space-xs) var(--blog-space-sm) var(--blog-space-md)
+        var(--blog-space-lg);
+    }
+
+    .article-outline-sidebar > p {
+      margin: 0 0 var(--blog-space-md);
+      color: var(--blog-color-heading);
+      font-weight: 600;
+    }
+  }
+</style>
