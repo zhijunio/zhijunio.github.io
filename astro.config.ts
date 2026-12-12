@@ -15,6 +15,14 @@ import rehypeWrapAll from "rehype-wrap-all";
 import rehypeExternalLinks from "rehype-external-links";
 import { imageUrl as photosuiteImageUrl } from "photosuite";
 
+// Keep GitHub Light hues, darkening only tokens below 4.5:1 on our code surface.
+const readableCodeColors = new Map([
+  ["#d73a49", "#b02332"],
+  ["#22863a", "#17692d"],
+  ["#6a737d", "#57606a"],
+  ["#e36209", "#a24707"],
+]);
+
 const SHIKI_LANGS = [
   "bash",
   "shell",
@@ -71,6 +79,22 @@ export default defineConfig({
     shikiConfig: {
       theme: "github-light",
       wrap: true,
+      transformers: [
+        {
+          name: "blog-code-contrast",
+          span(node) {
+            const style = node.properties.style;
+            if (typeof style !== "string") return;
+            node.properties.style = style.replace(
+              /(^|;)\s*color:\s*(#[0-9a-f]{6})(?=;|$)/gi,
+              (entry, separator, color: string) => {
+                const replacement = readableCodeColors.get(color.toLowerCase());
+                return replacement ? `${separator}color:${replacement}` : entry;
+              }
+            );
+          },
+        },
+      ],
       // @ts-expect-error — bundled 语言 id 列表，见 SHIKI_LANGS
       langs: SHIKI_LANGS,
     },

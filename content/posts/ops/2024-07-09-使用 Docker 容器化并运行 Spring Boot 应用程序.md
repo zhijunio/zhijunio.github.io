@@ -17,15 +17,15 @@ Java 入门指南教您如何使用 Docker 创建容器化的 Spring Boot 应用
 
 完成 Java 入门模块后，您应该能够根据本指南中提供的示例和说明来容器化您自己的 Java 应用程序。
 
-# 容器化你的应用
+## 容器化你的应用
 
-## 先决条件
+### 先决条件
 
 - 您已安装最新版本的 [Docker Desktop](https://docs.docker.com/get-docker/)，Docker 会定期添加新功能，本指南的某些部分可能仅适用于最新版本的 Docker Desktop。
 
 - 您有一个 [Git 客户端](https://git-scm.com/downloads)。本节中的示例使用基于命令行的 Git 客户端，但您可以使用任何客户端。
 
-## 获取示例应用程序
+### 获取示例应用程序
 
 将要使用的示例应用程序克隆到本地开发机器。在终端中运行以下命令来克隆存储库。
 
@@ -34,7 +34,7 @@ git clone https://github.com/spring-projects/spring-petclinic.git
 cd spring-petclinic
 ```
 
-## 初始化 Docker 资产
+### 初始化 Docker 资产
 
 现在您有了一个应用程序，您可以使用它`docker init`来创建必要的 Docker 资产来容器化您的应用程序。在 spring-petclinic 中已包含 Docker 资产。系统将提示您覆盖现有 Docker 资产。要继续本指南，请选择`y`覆盖它们。
 
@@ -65,7 +65,7 @@ WARNING: The following Docker files already exist in this directory:
 - [.dockerignore](https://docs.docker.com/reference/dockerfile/#dockerignore-file)
 - [docker-compose.yaml](https://docs.docker.com/compose/compose-file/)
 
-## 运行应用程序
+### 运行应用程序
 
 在目录内`spring-petclinic`，在终端运行以下命令。
 
@@ -95,7 +95,7 @@ docker compose down
 
 有关 Compose 命令的更多信息，请参阅 [Compose CLI 参考](https://docs.docker.com/compose/reference/)。
 
-## 概括
+### 概括
 
 在本节中，您了解了如何使用 Docker 容器化并运行 Java 应用程序。
 
@@ -103,7 +103,7 @@ docker compose down
 
 - [docker init 参考](https://docs.docker.com/reference/cli/docker/init/)
 
-# 使用容器进行 Java 开发
+## 使用容器进行 Java 开发
 
 在本部分中，您将逐步为上一节中容器化的应用程序设置本地开发环境。这包括：
 
@@ -111,7 +111,7 @@ docker compose down
 - 创建开发容器来连接调试器
 - 配置 Compose 以在您编辑和保存代码时自动更新正在运行的 Compose 服务
 
-## 添加本地数据库并保存数据
+### 添加本地数据库并保存数据
 
 您可以使用容器来设置本地服务，例如数据库。在本部分中，您将更新文件`docker-compose.yaml`以定义数据库服务和用于保存数据的卷。此外，此特定应用程序使用系统属性来定义数据库类型，因此您需要更新以`Dockerfile`在启动应用程序时传入系统属性。
 
@@ -179,7 +179,7 @@ docker compose up --build
 
 在终端中，按`ctrl`+`c`停止应用程序。
 
-## 用于开发的 Dockerfile
+### 用于开发的 Dockerfile
 
 您现在拥有的 Dockerfile 非常适合小型、安全的生产映像，其中仅包含运行应用程序所需的组件。在开发时，您可能需要具有不同环境的其他映像。
 
@@ -234,7 +234,7 @@ ENTRYPOINT [ "java", "-Dspring.profiles.active=postgres", "org.springframework.b
 
 保存并关闭`Dockerfile`。
 
-## 使用 Compose 进行本地开发
+### 使用 Compose 进行本地开发
 
 当前 Compose 文件无法启动您的开发容器。为此，您必须更新 Compose 文件以定位开发阶段。此外，更新服务器服务的端口映射以提供对调试器的访问权限。
 
@@ -294,7 +294,7 @@ $ curl  --request GET \
 {"vetList":[{"id":1,"firstName":"James","lastName":"Carter","specialties":[],"nrOfSpecialties":0,"new":false},{"id":2,"firstName":"Helen","lastName":"Leary","specialties":[{"id":1,"name":"radiology","new":false}],"nrOfSpecialties":1,"new":false},{"id":3,"firstName":"Linda","lastName":"Douglas","specialties":[{"id":3,"name":"dentistry","new":false},{"id":2,"name":"surgery","new":false}],"nrOfSpecialties":2,"new":false},{"id":4,"firstName":"Rafael","lastName":"Ortega","specialties":[{"id":2,"name":"surgery","new":false}],"nrOfSpecialties":1,"new":false},{"id":5,"firstName":"Henry","lastName":"Stevens","specialties":[{"id":1,"name":"radiology","new":false}],"nrOfSpecialties":1,"new":false},{"id":6,"firstName":"Sharon","lastName":"Jenkins","specialties":[],"nrOfSpecialties":0,"new":false}]}
 ```
 
-## 连接调试器
+### 连接调试器
 
 您将使用 IntelliJ IDEA 自带的调试器。您可以使用此 IDE 的社区版本。在 IntelliJ IDEA 中打开您的项目，转到**“运行”**菜单，然后**转到“编辑配置”**。添加类似于以下内容的新远程 JVM 调试配置：
 
@@ -324,7 +324,7 @@ curl --request GET --url http://localhost:8080/vets
 
 按下`ctrl+c`终端即可停止您的应用程序。
 
-## 自动更新服务
+### 自动更新服务
 
 使用 Compose Watch 可在您编辑和保存代码时自动更新正在运行的 Compose 服务。有关 Compose Watch 的更多详细信息，请参阅 [使用 Compose Watch](https://docs.docker.com/compose/file-watch/)。
 
@@ -391,7 +391,7 @@ docker compose watch
 
 按下`ctrl+c`终端即可停止 Compose Watch。
 
-## 概括
+### 概括
 
 在本部分中，您了解了如何在本地运行数据库并持久保存数据。您还创建了一个包含 JDK 的开发映像，并允许您附加调试器。最后，您设置了 Compose 文件以公开调试端口，并配置了 Compose Watch 以实时重新加载您的更改。
 
@@ -401,13 +401,13 @@ docker compose watch
 - [Compose Watch](https://docs.docker.com/compose/file-watch/)
 - [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
 
-# 运行 Java 测试
+## 运行 Java 测试
 
-## 概述
+### 概述
 
 测试是现代软件开发的重要组成部分。测试对不同的开发团队来说可能意味着很多事情。有单元测试、集成测试和端到端测试。在本指南中，您将了解如何在 Docker 中运行单元测试。
 
-## 用于测试的多阶段 Dockerfile
+### 用于测试的多阶段 Dockerfile
 
 在以下示例中，您将把测试命令拉入 Dockerfile。将 Dockerfile 的内容替换为以下内容。
 
@@ -490,7 +490,7 @@ docker build -t java-docker-image-test --progress=plain --no-cache --target=test
 #15 DONE 101.4s
 ```
 
-## 概括
+### 概括
 
 在本节中，您学习了如何在构建图像时运行测试。
 
@@ -498,13 +498,13 @@ docker build -t java-docker-image-test --progress=plain --no-cache --target=test
 
 - [使用 Docker 指南进行构建](https://docs.docker.com/build/guide/)
 
-# 为 Java 应用程序配置 CI/CD
+## 为 Java 应用程序配置 CI/CD
 
-## 先决条件
+### 先决条件
 
 完成本指南的前面部分，从 [容器化您的应用](https://docs.docker.com/guides/java/containerize/)开始。您必须拥有 [GitHub](https://github.com/signup)帐户和 [Docker](https://hub.docker.com/signup)帐户才能完成此部分。
 
-## 概述
+### 概述
 
 在本部分中，您将了解如何设置和使用 GitHub Actions 构建 Docker 映像并将其推送到 Docker Hub。您将完成以下步骤：
 
@@ -512,7 +512,7 @@ docker build -t java-docker-image-test --progress=plain --no-cache --target=test
 2. 定义 GitHub Actions 工作流程。
 3. 运行工作流程。
 
-## 第一步：创建存储库
+### 第一步：创建存储库
 
 创建 GitHub 存储库，配置 Docker Hub 凭据并推送源代码。
 
@@ -540,7 +540,7 @@ docker build -t java-docker-image-test --progress=plain --no-cache --target=test
    git push -u origin main
    ```
 
-## 第二步：设置工作流程
+### 第二步：设置工作流程
 
 设置 GitHub Actions 工作流程以构建、测试和将映像推送到 Docker Hub。
 
@@ -612,7 +612,7 @@ docker build -t java-docker-image-test --progress=plain --no-cache --target=test
 
    有关的 YAML 语法的更多信息`docker/build-push-action`，请参阅 [GitHub Action README](https://github.com/docker/build-push-action/blob/master/README.md)。
 
-## 第三步：运行工作流程
+### 第三步：运行工作流程
 
 保存工作流文件并运行作业。
 
@@ -628,7 +628,7 @@ docker build -t java-docker-image-test --progress=plain --no-cache --target=test
 
    如果您在该列表中看到新的存储库，则表示 GitHub Actions 已成功将映像推送到 Docker Hub。
 
-## 概括
+### 概括
 
 在本节中，您学习了如何为您的应用程序设置 GitHub Actions 工作流程。
 
@@ -637,18 +637,18 @@ docker build -t java-docker-image-test --progress=plain --no-cache --target=test
 - [GitHub Actions 简介](https://docs.docker.com/build/ci/github-actions/)
 - [GitHub Actions 的工作流程语法](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions)
 
-# 测试 Kubernetes 部署
+## 测试 Kubernetes 部署
 
-## 先决条件
+### 先决条件
 
 - 完成本指南前面的所有部分，从 [“容器化你的应用”](https://docs.docker.com/guides/java/containerize/)开始。
 - 在 Docker Desktop 中[打开 Kubernetes](https://docs.docker.com/desktop/kubernetes/#install-and-turn-on-kubernetes)。
 
-## 概述
+### 概述
 
 在本部分中，您将了解如何使用 Docker Desktop 将应用程序部署到开发机器上功能齐全的 Kubernetes 环境。这样，您可以在部署之前在本地测试和调试 Kubernetes 上的工作负载。
 
-## 创建 Kubernetes YAML 文件
+### 创建 Kubernetes YAML 文件
 
 在您的`spring-petclinic`目录中，创建一个名为 的文件 `docker-java-kubernetes.yaml`。在 IDE 或文本编辑器中打开该文件并添加以下内容。将其替换为您的 Docker 用户名和您在[为 Java 应用程序配置 CI/CD](https://docs.docker.com/guides/java/configure-ci-cd/)`DOCKER_USERNAME/REPO_NAME`中创建的存储库的名称 。
 
@@ -695,7 +695,7 @@ spec:
 
 要了解有关 Kubernetes 对象的更多信息，请参阅 [Kubernetes 文档](https://kubernetes.io/docs/home/)。
 
-## 部署并检查您的应用程序
+### 部署并检查您的应用程序
 
 1. 在终端中，导航到 Kubernetes`spring-petclinic`并将其部署到 Kubernetes。
 
@@ -759,7 +759,7 @@ spec:
    kubectl delete -f docker-java-kubernetes.yaml
    ```
 
-## 概括
+### 概括
 
 在本节中，您学习了如何使用 Docker Desktop 将应用程序部署到开发机器上功能齐全的 Kubernetes 环境。
 

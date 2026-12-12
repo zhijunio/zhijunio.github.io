@@ -3,6 +3,7 @@
 #post-cover {
   display: block;
   max-width: 100%;
+  height: auto;
   margin: 0 auto var(--blog-space-xl);
   border: 1px solid var(--blog-color-border);
   border-radius: 4px;
@@ -48,6 +49,11 @@
 #article > .post-meta time {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* The compact outline sits on a tinted surface, not white. */
+details.article-outline a {
+  color: var(--blog-color-accent-hover);
 }
 
 #main-content .post-content :where(h2, h3, h4) {
