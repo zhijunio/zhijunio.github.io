@@ -33,10 +33,10 @@ Tailwind 通过 Vite 接入，入口是 `src/styles/global.css`。新增界面�
 ## 文章能力
 
 - **Markdown + Shiki**（`SHIKI_LANGS` 裁剪）
+- **文章大纲**：正文有至少 3 个二级或三级标题时显示，可展开并跳转到对应小节
 - **Mermaid**：正文含 ` ```mermaid ` 时按需加载
 - **Photosuite**：正文含内联图时按需加载
 - **代码复制**：正文含围栏代码时按需加载
-- **文章大纲**：正文有至少 3 个二级或三级标题时显示，可展开并跳转到对应小节
 - **全站**：年进度条、回到顶部、A7s 统计、RSS、sitemap、robots、OG/JSON-LD
 
 列表页（`/`、`/about`）不加载 Mermaid / 复制 / Photosuite；首页向下滚动时请求 `/feed/N.json` 追加列表。
