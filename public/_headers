@@ -16,15 +16,40 @@
 /
   Cache-Control: public, max-age=3600, must-revalidate
 
+# Clean HTML routes: reuse short revisits without keeping article updates stale.
+/posts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=60, must-revalidate
+
+/archive/*
+  ! Cache-Control
+  Cache-Control: public, max-age=60, must-revalidate
+
+/about
+  Cache-Control: public, max-age=60, must-revalidate
+
 /rss.xml
   Cache-Control: public, max-age=3600, must-revalidate
 
 /sitemap.xml
   Cache-Control: public, max-age=3600, must-revalidate
 
-# 搜索入口和索引每次构建同时更新，避免引用旧的索引分片。
+# Revalidate the search manifest, worker and other unversioned files.
 /pagefind/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# Pagefind content-versioned chunks can be reused across page visits.
+/pagefind/index/*.pf_index
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, immutable
+
+/pagefind/fragment/*.pf_fragment
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, immutable
+
+/pagefind/pagefind.*.pf_meta
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, immutable
 
 # Versioned local image variants; original image links are unchanged.
 /media/covers/*
