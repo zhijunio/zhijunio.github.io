@@ -35,11 +35,6 @@ const isAboutPage = pathname === "/about" || pathname.startsWith("/about/");
         </a>
       </li>
       <li>
-        <a href="https://run.zhijun.io/" target="_blank" rel="noreferrer">
-          跑步
-        </a>
-      </li>
-      <li>
         <a
           href="/about"
           {...(isAboutPage ? { "aria-current": "page" as const } : {})}

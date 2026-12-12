@@ -9,9 +9,6 @@ import Layout from "@/layouts/Layout.astro";
 >
   <section class="search-page" aria-labelledby="search-title">
     <h1 id="search-title">搜索文章</h1>
-    <p id="search-hint">
-      输入中文或技术关键词，例如「反向代理」或「Spring Security」。
-    </p>
     <form id="search-form" role="search" action="/search">
       <label for="search-query" class="sr-only">
         搜索文章标题和正文
@@ -20,8 +17,7 @@ import Layout from "@/layouts/Layout.astro";
         id="search-query"
         type="search"
         name="q"
-        placeholder="搜索文章标题和正文"
-        aria-describedby="search-hint"
+        placeholder="例如：反向代理"
         autocomplete="off"
         maxlength="120"
         required
@@ -188,12 +184,6 @@ import Layout from "@/layouts/Layout.astro";
   .search-page {
     max-width: 42rem;
     margin: var(--blog-space-xl) auto;
-  }
-
-  #search-hint {
-    margin-block: var(--blog-space-xs) 0;
-    color: var(--blog-color-text-muted);
-    font-size: var(--blog-font-size-md);
   }
 
   form {
