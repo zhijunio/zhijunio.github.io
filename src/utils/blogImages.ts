@@ -167,7 +167,9 @@ function walkRehypeImg(
 }
 
 export function rehypeArticleContentImages() {
-  return (tree: HastRoot) => {
-    walkRehypeImg(tree, { first: true });
+  return (tree: HastRoot, file: VfileLike) => {
+    const cover = frontmatterFromFile(file)?.cover;
+    const hasCover = typeof cover === "string" && Boolean(cover.trim());
+    walkRehypeImg(tree, { first: !hasCover });
   };
 }

@@ -9,14 +9,21 @@ import {
   resolveBlogImageRef,
 } from "@/utils/postUtils";
 import { siteImageHref } from "@/utils/blogImages";
-import { getPostCoverSize } from "@/utils/postCoverSize";
+import { getPostCoverInfo } from "@/utils/postCoverInfo";
 const { post } = Astro.props;
 const { title, date, updated, cover, slug } = post.data;
 const created = formatFeedDate(date);
 
 const coverPath = resolveBlogImageRef(cover, slug);
 const coverSrc = coverPath ? siteImageHref(coverPath) : undefined;
-const coverSize = coverPath ? await getPostCoverSize(coverPath) : undefined;
+const coverInfo = coverPath ? await getPostCoverInfo(coverPath, slug) : undefined;
+const coverSize = coverInfo?.size;
+const coverSrcset = coverInfo?.variants.length && coverSrc
+  ? [
+      ...coverInfo.variants.map(variant => `${variant.href} ${variant.width}w`),
+      `${coverSrc} ${coverInfo.size.width}w`,
+    ].join(", ")
+  : undefined;
 const coverAlt = `${title} — 封面`;
 
 const { Content } = await render(post);
@@ -41,15 +48,19 @@ const body = post.body ?? "";
 
     {
       coverSrc && (
-        <img
-          id="post-cover"
-          src={coverSrc}
-          width={coverSize?.width}
-          height={coverSize?.height}
-          alt={coverAlt}
-          fetchpriority="high"
-          decoding="async"
-        />
+        <a href={coverSrc} data-fancybox="markdown" data-src={coverSrc}>
+          <img
+            id="post-cover"
+            src={coverSrc}
+            srcset={coverSrcset}
+            sizes={coverSrcset ? "(max-width: 768px) calc(100vw - 2rem), (max-width: 960px) calc(100vw - 3rem), 912px" : undefined}
+            width={coverSize?.width}
+            height={coverSize?.height}
+            alt={coverAlt}
+            fetchpriority="high"
+            decoding="async"
+          />
+        </a>
       )
     }
 

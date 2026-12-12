@@ -25,3 +25,10 @@
 # 搜索入口和索引每次构建同时更新，避免引用旧的索引分片。
 /pagefind/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# Versioned local image variants; original image links are unchanged.
+/media/covers/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/avatar-72.v1.webp
+  Cache-Control: public, max-age=31536000, immutable
