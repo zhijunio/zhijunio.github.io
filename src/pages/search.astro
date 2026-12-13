@@ -45,6 +45,7 @@ import Layout from "@/layouts/Layout.astro";
   };
   type SearchResult = { data: () => Promise<ResultData> };
   type Pagefind = {
+    init: () => Promise<void>;
     search: (query: string) => Promise<{ results: SearchResult[] }>;
   };
 
@@ -115,11 +116,18 @@ import Layout from "@/layouts/Layout.astro";
     if (start > 0) list.children[start]?.querySelector("a")?.focus();
   }
 
+  function loadIndex() {
+    const modulePath = "/pagefind/pagefind.js";
+    index ??= import(/* @vite-ignore */ modulePath).catch(error => {
+      index = undefined;
+      throw error;
+    });
+    return index;
+  }
+
   async function search(query: string, currentRequest: number) {
     try {
-      const modulePath = "/pagefind/pagefind.js";
-      index ??= import(/* @vite-ignore */ modulePath);
-      const pagefind = await index;
+      const pagefind = await loadIndex();
       const { results } = await pagefind.search(query);
       if (currentRequest !== request) return;
       resultSet = results;
@@ -161,6 +169,17 @@ import Layout from "@/layouts/Layout.astro";
     event.preventDefault();
     queueSearch(0);
   });
+
+  // Start loading only when someone is about to type, not on page view.
+  input.addEventListener(
+    "focus",
+    () => {
+      void loadIndex()
+        .then(pagefind => pagefind.init())
+        .catch(() => {}); // An actual search still reports errors and can retry.
+    },
+    { once: true }
+  );
 
   input.addEventListener("input", event => {
     if ((event as InputEvent).isComposing) {
