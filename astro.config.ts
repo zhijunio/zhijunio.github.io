@@ -6,6 +6,7 @@ import {
   remarkBlogImages,
 } from "./src/utils/blogImages";
 import { getInlineImageRevision } from "./src/utils/inlineImageVariants";
+import { rehypeReadingFeatures } from "./src/utils/rehypeReadingFeatures";
 import { remarkMermaid } from "./src/utils/remarkMermaid";
 import { remarkPlainShortCode } from "./src/utils/remarkPlainShortCode";
 import { unified } from "@astrojs/markdown-remark";
@@ -77,6 +78,7 @@ export default defineConfig({
           rehypeArticleContentImages,
           { assetRevision: await getInlineImageRevision() },
         ],
+        [rehypeReadingFeatures, { revision: 3 }],
       ],
     }),
     syntaxHighlight: "shiki",
