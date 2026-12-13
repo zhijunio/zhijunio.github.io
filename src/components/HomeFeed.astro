@@ -21,9 +21,11 @@ const pageHref = (number: number) => number === 1 ? "/" : `/archive/${number}`;
             <h2 class="home-feed-title">
               <a href={item.href}>{item.title}</a>
             </h2>
-            <p class="home-feed-meta">
-              <time datetime={item.dateIso}>{item.dateDisplay}</time>
-            </p>
+            {page > 1 && (
+              <p class="home-feed-meta">
+                <time datetime={item.dateIso}>{item.dateDisplay}</time>
+              </p>
+            )}
             {item.description ? (
               <p class="home-feed-desc">{item.description}</p>
             ) : null}
