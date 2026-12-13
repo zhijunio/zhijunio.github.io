@@ -84,7 +84,7 @@ sequenceDiagram
 
 除登录和刷新入口外，用户 API 通常通过 `Authorization: Bearer <access-token>` 发送 access token；当前源码也兼容 `X-Authorization: Bearer <access-token>`。refresh token 放在 `/api/auth/token` 的 JSON 请求体中，不能作为普通 API 的 bearer token 使用。
 
-MFA 还有 `/api/auth/2fa/**` 和 `/api/2fa/**` 等挑战与配置接口，所需 token authority 会随流程阶段变化，详见 [ThingsBoard MFA 实现解析](/posts/thingsboard-mfa-implementation)。OAuth2 登录则从浏览器授权入口 `/oauth2/authorization/{registrationId}` 开始，不属于上述 JSON 登录接口。
+MFA 还有 `/api/auth/2fa/**` 和 `/api/2fa/**` 等挑战与配置接口，所需 token authority 会随流程阶段变化。OAuth2 登录则从浏览器授权入口 `/oauth2/authorization/{registrationId}` 开始，不属于上述 JSON 登录接口。
 
 ## 三、后续请求怎样建立认证上下文
 
@@ -197,3 +197,5 @@ OAuth2 是另一条登录入口。`ThingsboardSecurityConfiguration` 仅在 OAut
 - 配置中的 `.anyRequest().permitAll()` 说明不能把默认过滤链当成全局拒绝策略。新接口应核对路径匹配、认证过滤器和方法/领域授权是否都覆盖。
 
 整体上，Spring Security 负责请求凭据和认证上下文，ThingsBoard 的权限服务负责平台角色及实体范围。理解这两个边界，才能判断一个请求到底是“登录了”，还是“确实有权操作这份数据”。
+
+如果想继续追踪「密码已经验过，为什么还不能访问业务接口」，可以接着看 [ThingsBoard MFA 实现解析](/posts/thingsboard-mfa-implementation)，顺着临时 token 走到二次验证完成。

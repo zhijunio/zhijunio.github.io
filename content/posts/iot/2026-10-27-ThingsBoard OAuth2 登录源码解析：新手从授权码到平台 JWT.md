@@ -352,3 +352,5 @@ mapper 控制字段提取、账号匹配和用户创建策略。理解某种 pro
 | 签发平台 JWT | `application/.../service/security/model/token/JwtTokenFactory.java` |
 
 读完这条主链路后，可以再分别深入每个 mapper、客户端配置表和前端接收 token 的页面。最重要的是始终区分三个阶段：<strong>外部协议认证、本地用户映射、ThingsBoard 平台令牌签发</strong>。这也是理解 ThingsBoard OAuth2 登录实现的关键。
+
+拿到 ThingsBoard 自己签发的 JWT 后，下一次 API 请求怎么识别用户，又在哪里检查资源权限？可以接着看 [ThingsBoard 认证与授权机制](/posts/thingsboard-authentication-authorization)。
