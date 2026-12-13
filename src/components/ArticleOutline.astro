@@ -43,6 +43,35 @@ for (const heading of headings) {
   <slot />
 )}
 
+<script>
+  const outline = document.querySelector<HTMLDetailsElement>(
+    "details.article-outline"
+  );
+  outline?.addEventListener("click", event => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !(event.target instanceof Element)
+    )
+      return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || !outline.open) return;
+    const target = document.getElementById(
+      decodeURIComponent(link.hash.slice(1))
+    );
+    if (!target) return;
+
+    // Collapse before the browser follows the fragment so it uses the final layout.
+    outline.open = false;
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+</script>
+
 <style>
   .article-outline {
     margin-block: var(--blog-space-lg) var(--blog-space-xl);

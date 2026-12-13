@@ -21,6 +21,12 @@
     const blocks = document.querySelectorAll(
       "#article .post-content pre.astro-code"
     );
+    if (!blocks.length) return;
+    const live = document.createElement("span");
+    live.className = "sr-only";
+    live.setAttribute("role", "status");
+    document.getElementById("article").appendChild(live);
+
     blocks.forEach(pre => {
       if (pre.closest(".code-block-wrap")) return;
 
@@ -41,29 +47,27 @@
       const lang = pre.getAttribute("data-language");
       if (lang) btn.setAttribute("data-lang", lang);
 
+      let resetTimer;
       btn.addEventListener("click", async () => {
         const text = getCodeText(pre);
         if (!text) return;
         const ok = await copyText(text);
-        if (!ok) {
-          btn.textContent = btn.dataset.labelFail;
-          btn.classList.add("is-copy-failed");
-          window.setTimeout(() => {
-            btn.textContent = btn.dataset.labelDefault;
-            btn.classList.remove("is-copy-failed");
-          }, 1600);
-          return;
-        }
-        btn.textContent = btn.dataset.labelDone;
-        btn.classList.add("is-copied");
-        btn.classList.remove("is-copy-failed");
-        window.setTimeout(() => {
+        window.clearTimeout(resetTimer);
+        const feedback = ok ? btn.dataset.labelDone : btn.dataset.labelFail;
+        btn.textContent = feedback;
+        btn.classList.toggle("is-copied", ok);
+        btn.classList.toggle("is-copy-failed", !ok);
+        live.textContent = "";
+        window.requestAnimationFrame(() => {
+          live.textContent = ok ? "代码已复制" : "复制失败，请手动选中代码";
+        });
+        resetTimer = window.setTimeout(() => {
           btn.textContent = btn.dataset.labelDefault;
-          btn.classList.remove("is-copied");
+          btn.classList.remove("is-copied", "is-copy-failed");
         }, 1600);
       });
 
-      wrap.appendChild(btn);
+      wrap.insertBefore(btn, pre);
     });
   }
 
@@ -130,9 +134,18 @@
     border-color: color-mix(in srgb, var(--blog-color-error) 40%, var(--blog-color-border));
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
+    #article .code-block-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--blog-space-xs);
+    }
+
     #article .code-copy-btn {
-      padding: 0.25rem 0.5rem;
+      position: static;
+      justify-self: end;
+      min-inline-size: var(--blog-size-touch-target);
+      min-block-size: var(--blog-size-touch-target);
     }
   }
 </style>

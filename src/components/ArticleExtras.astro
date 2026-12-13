@@ -4,17 +4,12 @@ import MermaidLoader from "@/components/MermaidLoader.astro";
 import CodeCopyButton from "@/components/CodeCopyButton.astro";
 
 interface Props {
-  body: string;
+  features?: { code?: boolean; mermaid?: boolean; images?: boolean };
   hasCover?: boolean;
 }
-
-const { body, hasCover = false } = Astro.props;
-const hasInlineImages = /!\[[\s\S]*?\]\([^)]+\)|<img\s/i.test(body);
-const needsPhotosuite = hasCover || hasInlineImages;
-const needsMermaid = /```mermaid\b/i.test(body);
-const needsCodeCopy = /```[\s\S]*?```/.test(body);
+const { features = {}, hasCover = false } = Astro.props;
 ---
 
-{needsPhotosuite && <Photosuite />}
-{needsMermaid && <MermaidLoader />}
-{needsCodeCopy && <CodeCopyButton />}
+{(hasCover || features.images) && <Photosuite />}
+{features.mermaid && <MermaidLoader />}
+{features.code && <CodeCopyButton />}

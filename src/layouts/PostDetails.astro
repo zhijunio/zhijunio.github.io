@@ -27,8 +27,7 @@ const coverSrcset = coverInfo?.variants.length && coverSrc
   : undefined;
 const coverAlt = `${title} — 封面`;
 
-const { Content, headings } = await render(post);
-const body = post.body ?? "";
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
 ---
 
 <Layout
@@ -40,7 +39,7 @@ const body = post.body ?? "";
     coverSrc && coverSize ? { src: coverSrc, alt: coverAlt, ...coverSize } : undefined
   }
 >
-  <ArticleExtras body={body} hasCover={Boolean(coverSrc)} />
+  <ArticleExtras features={remarkPluginFrontmatter.readingFeatures} hasCover={Boolean(coverSrc)} />
   <article id="article" data-pagefind-body>
     <h1 data-pagefind-meta="title">{title}</h1>
     <p class="post-meta">
