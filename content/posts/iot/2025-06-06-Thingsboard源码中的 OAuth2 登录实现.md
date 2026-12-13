@@ -5,6 +5,8 @@ slug: oauth2-client-login-in-thingsboard
 description: "结合后台配置与源码实现，分析 ThingsBoard 中 OAuth2 登录功能的配置方式与整体实现流程。"
 ---
 
+这篇保留 2025 年的配置步骤和源码阅读记录。想先了解较新的实现，建议读 [ThingsBoard OAuth2 登录源码解析](/posts/thingsboard-oauth2-login-source)：从授权码回调一路跟到用户映射和平台 JWT，并附上对应的源码提交。
+
 ## Thingsboard 启用 OAuth2 功能
 
 使用 [sysadmin@thingsboard.org](mailto:sysadmin@thingsboard.org) / sysadmin 账号登录 Thingsboard 系统之后，在安全 -> OAuth2.0 页面，点击OAuth2.0客户端，先创建一个客户端，这里我创建的是 Github 客户端。

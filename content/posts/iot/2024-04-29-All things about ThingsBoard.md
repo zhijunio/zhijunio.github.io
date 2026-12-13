@@ -11,7 +11,10 @@ thingsboard 是一款乌克兰团队基于java语言研发的开源物联网框�
 
 <!--more-->
 
-如果想直接读登录源码，可以先从 [ThingsBoard OAuth2 登录源码解析](/posts/thingsboard-oauth2-login-source) 开始，顺着一次第三方登录，看外部身份怎样对应到平台里的用户。
+想从本站的文章开始，可以按问题选一条：
+
+- **登录与权限**：先读 [OAuth2 登录源码解析](/posts/thingsboard-oauth2-login-source)，再看 JWT 如何用于请求认证、平台如何检查资源权限，以及 MFA 何时介入。
+- **设备接入**：从 [接口设计的 HTTP 小节](/posts/thingsboard-api#5-http接口) 开始，再看 [HTTP Transport 的接入与注册流程](/posts/thingsboard-http-transport)，最后追到 [Actor 里的一条设备消息](/posts/thingsboard-actor-model#一条设备消息如何流转)。
 
 官方网站：
 

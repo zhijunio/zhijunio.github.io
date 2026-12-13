@@ -6,7 +6,7 @@ cover: "cover.webp"
 description: "使用 Ubuntu 24.04 LTS 初始化 VPS，配置 SSH、Fail2ban、Swap、mise、Docker、Nginx 和 HTTPS。"
 ---
 
-本文以 Ubuntu 24.04 LTS 为例，介绍 VPS 初始化、Docker 安装、Nginx 反向代理和 HTTPS 配置。
+本文以 Ubuntu 24.04 LTS 为例：从一台新 VPS 开始，把容器服务通过 Nginx 以 HTTPS 发布。主线到[部署验收](#部署验收)结束；不需要 Hermes Agent 可以跳过安装。
 
 首次初始化使用 root。完成 SSH 配置后，日常操作使用 zhijunio，并通过 sudo 管理系统。
 
@@ -302,9 +302,15 @@ sudo nginx -t
 sudo systemctl reload nginx
 ~~~
 
-DNS 指向 VPS、证书申请成功且 80 和 443 端口可访问后，打开 https://memos.zhijun.io 验证服务。
+### 部署验收
+
+- **SSH**：保留原会话，在另一个终端用新建的管理用户和密钥登录，确认能使用 sudo。
+- **容器**：确认应用端口只绑定本机（示例是 127.0.0.1:5230），不要直接暴露到公网。
+- **外网**：Nginx 配置检查通过后，用浏览器从外网打开你自己的 HTTPS 域名（本文示例是 https://memos.zhijun.io），确认页面能打开、证书有效；HTTP 应跳转到 HTTPS。
 
 ## 安装 Hermes Agent
+
+这一步是选做项。只部署 Web 服务的话，可以跳到[日常检查](#日常检查)。
 
 以 zhijunio 登录。官方安装脚本会在当前用户下安装 Hermes：
 
