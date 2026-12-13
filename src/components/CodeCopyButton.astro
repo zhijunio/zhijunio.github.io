@@ -89,18 +89,32 @@
 
 <style is:global>
   #article .code-block-wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    --code-copy-width: 4.5rem;
+    --code-copy-height: 1.75rem;
+    --code-copy-top: 0.5rem;
+    position: relative;
+  }
+
+  /* 只让按钮旁的代码避让，后续行仍可使用完整宽度。 */
+  #article .code-block-wrap > pre.astro-code::before {
+    content: "";
+    float: right;
+    inline-size: var(--code-copy-width);
+    block-size: calc(var(--code-copy-top) + var(--code-copy-height) - 0.7rem);
+    pointer-events: none;
   }
 
   #article .code-copy-btn {
-    justify-self: end;
+    position: absolute;
+    top: var(--code-copy-top);
+    right: 0;
+    z-index: 1;
     display: grid;
-    place-items: center;
-    min-inline-size: var(--blog-size-touch-target);
-    min-block-size: 1.75rem;
-    margin: 0.125rem 0.25rem 0;
-    padding: 0 0.25rem;
+    place-items: center end;
+    inline-size: var(--code-copy-width);
+    block-size: var(--code-copy-height);
+    margin: 0;
+    padding: 0 0.5rem;
     border: 0;
     background: transparent;
     box-shadow: none;
@@ -128,8 +142,9 @@
   }
 
   @media (any-pointer: coarse) {
-    #article .code-copy-btn {
-      min-block-size: var(--blog-size-touch-target);
+    #article .code-block-wrap {
+      --code-copy-height: var(--blog-size-touch-target);
+      --code-copy-top: 0px;
     }
   }
 </style>
