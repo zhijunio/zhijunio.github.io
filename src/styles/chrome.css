@@ -169,7 +169,9 @@
   }
 
   .site-header .nav-links a {
-    min-height: 2rem;
+    min-height: var(--blog-size-touch-target);
+    min-width: var(--blog-size-touch-target);
+    justify-content: center;
     font-size: var(--blog-font-size-sm);
   }
 }

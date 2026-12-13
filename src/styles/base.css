@@ -350,6 +350,28 @@ td {
   margin-bottom: 0;
 }
 
+.wide-table-group .wide-table-hint {
+  display: none;
+  margin: 0 0 var(--blog-space-xs);
+  font-size: var(--blog-font-size-xs);
+  color: var(--blog-color-text-muted);
+}
+
+.wide-table-group .responsive-table:focus-visible {
+  outline: 2px solid var(--blog-color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 32rem) {
+  .wide-table-group .wide-table-hint {
+    display: block;
+  }
+
+  .wide-table-group table {
+    min-inline-size: 32rem;
+  }
+}
+
 /* ================================
    代码
    ================================ */
