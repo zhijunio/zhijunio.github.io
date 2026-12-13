@@ -35,6 +35,15 @@ import IconChevronUp from "@/assets/icons/IconChevronUp.svg";
     transform: translateY(0);
   }
 
+  /* Keep pagination and the back-to-top control in separate rows on narrow lists. */
+  @media (max-width: 64rem) {
+    :global(body:has(.article-pagination)) #back-to-top {
+      position: static;
+      margin-inline: auto var(--blog-space-floating-control-offset);
+      margin-block-end: var(--blog-space-floating-control-offset);
+    }
+  }
+
   #back-to-top:hover {
     border-color: var(--blog-color-accent);
     color: var(--blog-color-accent);
