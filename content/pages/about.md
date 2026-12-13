@@ -9,11 +9,6 @@ description: 关于 ZhiJun：个人介绍、联系方式、博客更新和收藏
 
 [GitHub](https://github.com/zhijunio)、[Twitter](https://twitter.com/zhijunio)、[YouTube](https://www.youtube.com/zhijunio)、[Telegram](https://t.me/zhijun_share)、[跑步记录](https://run.zhijun.io/)
 
-## 更新日志
-
-- 2026-05-28 » 做减法：去掉页脚、目录、相关推荐、社交分享及标签/搜索/评论等，专注写作；并做性能、无限滚动与排版优化。详见 [博客站点更新日志（2026-05-28）](/posts/blog-changelog-2026-05-28)。
-- 2026-02-24 » 从 Hugo 迁移到 Astro，参考 [astro-lhasa](https://github.com/achuanya/astro-lhasa)、[Astro Theme Switcher](https://astro-theme-switcher.netlify.app/)、[Yiran's Blog](https://zdyxry.github.io/) 等主题。
-
 ## 我的收藏
 
 ### 博客
@@ -51,3 +46,8 @@ description: 关于 ZhiJun：个人介绍、联系方式、博客更新和收藏
 - [Emoji](https://emoji.muan.co/) - Emoji 图标，可以直接复制
 - [theSVG](https://www.thesvg.org/) - 一个面向开发者的 SVG 图标库与分发平台
 - [Simple Icons](https://simpleicons.org/) - 流行品牌的 3420 SVG 图标
+
+## 更新日志
+
+- 2026-05-28 » 做减法：去掉页脚、目录、相关推荐、社交分享及标签/搜索/评论等，专注写作；并做性能、无限滚动与排版优化。详见 [博客站点更新日志（2026-05-28）](/posts/blog-changelog-2026-05-28)。
+- 2026-02-24 » 从 Hugo 迁移到 Astro，参考 [astro-lhasa](https://github.com/achuanya/astro-lhasa)、[Astro Theme Switcher](https://astro-theme-switcher.netlify.app/)、[Yiran's Blog](https://zdyxry.github.io/) 等主题。
