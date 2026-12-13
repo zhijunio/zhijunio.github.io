@@ -84,58 +84,6 @@
   text-underline-offset: 0.3em;
 }
 
-#year-progress {
-  width: 100%;
-  max-width: var(--blog-layout-content-max);
-  margin: 0.15rem auto 0;
-  padding: 0 1.5rem 0.1rem;
-}
-
-#year-progress-track {
-  position: relative;
-  min-height: 14px;
-  display: flex;
-  align-items: center;
-  cursor: default;
-  overflow: hidden;
-}
-
-.year-progress-rail {
-  height: 2px;
-  width: 100%;
-  border-radius: 999px;
-  background: var(--blog-color-accent-soft);
-}
-
-#year-progress-fill {
-  height: 100%;
-  width: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--blog-color-accent) 65%, white);
-}
-
-#year-progress-label {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  opacity: 0;
-  pointer-events: none;
-  font-size: var(--blog-font-size-xs);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--blog-color-text-muted);
-  white-space: nowrap;
-  padding: 0 0.15rem;
-  background: color-mix(in srgb, var(--blog-color-canvas) 92%, transparent);
-  border-radius: 3px;
-  transition: opacity 0.15s ease;
-}
-
-#year-progress-label.year-progress-visible {
-  opacity: 1;
-}
-
 @media (min-width: 641px) {
   .site-header .site-brand {
     flex: 0 1 auto;
@@ -143,19 +91,9 @@
 }
 
 @media (max-width: 768px) {
-  .site-header nav,
-  #year-progress {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-
-  #year-progress {
-    margin-top: 0.1rem;
-    padding-bottom: 0;
-  }
-
-  #year-progress-track {
-    min-height: 8px;
+  .site-header nav {
+    padding-left: var(--blog-space-page-gutter-compact);
+    padding-right: var(--blog-space-page-gutter-compact);
   }
 }
 
