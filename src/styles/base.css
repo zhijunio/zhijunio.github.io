@@ -392,26 +392,29 @@ code {
 }
 
 /* Shiki 代码块 */
-#article .code-block-wrap {
-  max-width: 100%;
-}
-
-#main-content :is(.post-content, .page-content) pre.astro-code,
-#article .code-block-wrap > pre.astro-code {
+#main-content
+  :is(.post-content, .page-content)
+  :is(pre.astro-code, .code-block-wrap) {
   margin: var(--blog-space-lg) 0;
-  padding: 0.7rem 0.85rem;
   border: 1px solid var(--blog-color-border);
   border-radius: 4px;
   max-width: 100%;
+  background-color: var(--blog-color-surface-code) !important;
+}
+
+#main-content :is(.post-content, .page-content) pre.astro-code {
+  padding: 0.7rem 0.85rem;
   overflow-x: auto;
   font-size: var(--blog-font-size-sm);
   line-height: 1.55;
-  background-color: var(--blog-color-surface-code) !important;
   color: var(--blog-color-text);
 }
 
-#article .code-block-wrap > pre.astro-code {
+#main-content .post-content .code-block-wrap > pre.astro-code {
   margin: 0;
+  padding-block-start: 0;
+  border: 0;
+  background-color: transparent !important;
 }
 
 #main-content :is(.post-content, .page-content) pre.astro-code code {
