@@ -5,6 +5,7 @@ import {
   rehypeArticleContentImages,
   remarkBlogImages,
 } from "./src/utils/blogImages";
+import { getInlineImageRevision } from "./src/utils/inlineImageVariants";
 import { remarkMermaid } from "./src/utils/remarkMermaid";
 import { remarkPlainShortCode } from "./src/utils/remarkPlainShortCode";
 import { unified } from "@astrojs/markdown-remark";
@@ -72,7 +73,10 @@ export default defineConfig({
         rehypeSlug,
         [rehypeExternalLinks, { target: "_blank", rel: "noopener noreferrer" }],
         [rehypeWrapAll, { selector: "table", wrapper: "div.responsive-table" }],
-        rehypeArticleContentImages,
+        [
+          rehypeArticleContentImages,
+          { assetRevision: await getInlineImageRevision() },
+        ],
       ],
     }),
     syntaxHighlight: "shiki",
