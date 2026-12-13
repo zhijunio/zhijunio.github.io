@@ -57,3 +57,6 @@
 
 /media/avatar-72.v1.webp
   Cache-Control: public, max-age=31536000, immutable
+
+/media/inline/*
+  Cache-Control: public, max-age=31536000, immutable

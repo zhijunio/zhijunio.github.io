@@ -3,6 +3,11 @@
  */
 
 import { CDN_IMAGES_BASE, CDN_ORIGIN } from "../config";
+import {
+  getInlineImageInfo,
+  inlineImageSizes,
+  inlineImageVariantHref,
+} from "./inlineImageVariants";
 
 const isProd = import.meta.env.PROD;
 const cdnRoot = CDN_ORIGIN.replace(/\/$/, "");
@@ -127,7 +132,8 @@ type HastRoot = { type: "root"; children?: HastChild[] };
 
 function walkRehypeImg(
   node: HastChild | HastRoot | undefined,
-  state: { first: boolean }
+  state: { first: boolean; enhance: boolean; pending: Promise<void>[] },
+  inPicture = false
 ): void {
   if (!node || typeof node !== "object") return;
   const n = node as Record<string, unknown>;
@@ -161,15 +167,55 @@ function walkRehypeImg(
       props.loading = "lazy";
     }
     propsEl.properties = props;
+
+    if (
+      state.enhance &&
+      !inPicture &&
+      !props.srcSet &&
+      !props.srcset &&
+      !props.sizes &&
+      !props.width &&
+      !props.height &&
+      typeof props.src === "string"
+    ) {
+      state.pending.push(
+        getInlineImageInfo(props.src).then(info => {
+          if (!info) return;
+          props.width = info.width;
+          props.height = info.height;
+          props.srcSet = [
+            ...info.variants.map(
+              variant =>
+                inlineImageVariantHref(variant.asset) +
+                " " +
+                variant.width +
+                "w"
+            ),
+            info.original + " " + info.width + "w",
+          ].join(", ");
+          props.sizes = inlineImageSizes;
+        })
+      );
+    }
   }
   const kids = n.children as HastChild[] | undefined;
-  if (Array.isArray(kids)) for (const c of kids) walkRehypeImg(c, state);
+  if (Array.isArray(kids)) {
+    for (const c of kids)
+      walkRehypeImg(c, state, inPicture || n.tagName === "picture");
+  }
 }
 
 export function rehypeArticleContentImages() {
-  return (tree: HastRoot, file: VfileLike) => {
-    const cover = frontmatterFromFile(file)?.cover;
+  return async (tree: HastRoot, file: VfileLike) => {
+    const frontmatter = frontmatterFromFile(file);
+    const cover = frontmatter?.cover;
     const hasCover = typeof cover === "string" && Boolean(cover.trim());
-    walkRehypeImg(tree, { first: !hasCover });
+    const state = {
+      first: !hasCover,
+      enhance: typeof frontmatter?.slug === "string",
+      pending: [] as Promise<void>[],
+    };
+    walkRehypeImg(tree, state);
+    await Promise.all(state.pending);
   };
 }
