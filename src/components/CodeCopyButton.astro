@@ -42,7 +42,10 @@
       btn.dataset.labelDefault = "复制";
       btn.dataset.labelDone = "已复制";
       btn.dataset.labelFail = "复制失败";
-      btn.textContent = btn.dataset.labelDefault;
+      const label = document.createElement("span");
+      label.className = "code-copy-label";
+      label.textContent = btn.dataset.labelDefault;
+      btn.appendChild(label);
 
       const lang = pre.getAttribute("data-language");
       if (lang) btn.setAttribute("data-lang", lang);
@@ -54,7 +57,7 @@
         const ok = await copyText(text);
         window.clearTimeout(resetTimer);
         const feedback = ok ? btn.dataset.labelDone : btn.dataset.labelFail;
-        btn.textContent = feedback;
+        label.textContent = feedback;
         btn.classList.toggle("is-copied", ok);
         btn.classList.toggle("is-copy-failed", !ok);
         live.textContent = "";
@@ -62,7 +65,7 @@
           live.textContent = ok ? "代码已复制" : "复制失败，请手动选中代码";
         });
         resetTimer = window.setTimeout(() => {
-          btn.textContent = btn.dataset.labelDefault;
+          label.textContent = btn.dataset.labelDefault;
           btn.classList.remove("is-copied", "is-copy-failed");
         }, 1600);
       });
@@ -86,65 +89,47 @@
 
 <style is:global>
   #article .code-block-wrap {
-    position: relative;
-    margin: 1.25rem 0;
-  }
-
-  #article .code-block-wrap > pre.astro-code {
-    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   #article .code-copy-btn {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    z-index: 2;
-    margin: 0;
-    padding: 0.2rem 0.55rem;
-    border: 1px solid var(--blog-color-border);
-    border-radius: 4px;
-    background: var(--blog-color-canvas);
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    min-inline-size: var(--blog-size-touch-target);
+    min-block-size: 1.75rem;
+    margin: 0.125rem 0.25rem 0;
+    padding: 0 0.25rem;
+    background: transparent;
     color: var(--blog-color-text-muted);
     font-size: var(--blog-font-size-xs);
     line-height: var(--blog-line-height-snug);
     cursor: pointer;
-    transition:
-      color 0.15s ease,
-      border-color 0.15s ease;
   }
 
-  #article .code-block-wrap:hover .code-copy-btn,
-  #article .code-copy-btn:hover,
-  #article .code-copy-btn:focus-visible {
+  #article .code-copy-label {
+    padding: 0.0625rem 0.375rem;
+    border: 1px solid var(--blog-color-border);
+    border-radius: 4px;
+    background: var(--blog-color-canvas);
+    white-space: nowrap;
+  }
+
+  #article .code-copy-btn:is(:hover, :focus-visible) {
     color: var(--blog-color-accent);
-    border-color: color-mix(
-      in srgb,
-      var(--blog-color-accent) 35%,
-      color-mix(in srgb, var(--blog-color-text) 14%, var(--blog-color-canvas))
-    );
   }
 
   #article .code-copy-btn.is-copied {
     color: var(--blog-color-success);
-    border-color: color-mix(in srgb, var(--blog-color-success) 45%, var(--blog-color-border));
   }
 
   #article .code-copy-btn.is-copy-failed {
     color: var(--blog-color-error);
-    border-color: color-mix(in srgb, var(--blog-color-error) 40%, var(--blog-color-border));
   }
 
-  @media (max-width: 768px) {
-    #article .code-block-wrap {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--blog-space-xs);
-    }
-
+  @media (any-pointer: coarse) {
     #article .code-copy-btn {
-      position: static;
-      justify-self: end;
-      min-inline-size: var(--blog-size-touch-target);
       min-block-size: var(--blog-size-touch-target);
     }
   }
