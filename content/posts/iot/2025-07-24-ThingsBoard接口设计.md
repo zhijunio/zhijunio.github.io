@@ -273,6 +273,8 @@ Content-Type: application/json
 Payload: {"status": "SUCCESS", "data": {...}}
 ```
 
+想知道设备的 HTTP 请求进平台后怎么处理，可以先看 [HTTP Transport 的接入与注册流程](/posts/thingsboard-http-transport)。如果关注的是上报的消息接下来去哪儿，再看 [Actor 中的一条设备消息如何流转](/posts/thingsboard-actor-model#一条设备消息如何流转)。
+
 ## 6. 接口设计特点
 
 ### 6.1 统一认证
