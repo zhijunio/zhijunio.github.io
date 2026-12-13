@@ -6,8 +6,13 @@ import { getArchiveStaticPaths } from "@/utils/postUtils";
 export const getStaticPaths = getArchiveStaticPaths;
 
 const feed = Astro.props;
+const examples = feed.items
+  .slice(0, 2)
+  .map(item => item.title)
+  .join("、");
+const description = `归档第 ${feed.page} 页，共 ${feed.items.length} 篇文章，${feed.items.at(-1)?.dateDisplay} 至 ${feed.items[0]?.dateDisplay}。本页包括：${examples}。`;
 ---
 
-<Layout title={`文章列表 · 第 ${feed.page} 页`}>
+<Layout title={`文章归档 · 第 ${feed.page} 页`} description={description}>
   <HomeFeed {...feed} />
 </Layout>
