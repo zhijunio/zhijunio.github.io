@@ -412,7 +412,6 @@ code {
 
 #main-content .post-content .code-block-wrap > pre.astro-code {
   margin: 0;
-  padding-block-start: 0;
   border: 0;
   background-color: transparent !important;
 }
