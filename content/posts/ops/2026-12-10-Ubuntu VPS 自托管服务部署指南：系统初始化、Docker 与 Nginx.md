@@ -3,7 +3,7 @@ title: "Ubuntu VPS 自托管服务部署指南：系统初始化、Docker 与 Ng
 date: 2026-12-10 08:00:00+08:00
 slug: "ubuntu-vps-docker-nginx"
 cover: "cover.webp"
-description: "使用 Ubuntu 24.04 LTS 初始化 VPS，配置 SSH、Fail2ban、Swap、mise、Docker、Nginx 和 HTTPS。"
+description: "使用 Ubuntu 24.04 LTS 初始化 VPS，配置 SSH、Fail2ban、Swap、mise、Node.js 24、Docker、Nginx 和 HTTPS。"
 ---
 
 本文以 Ubuntu 24.04 LTS 为例：从一台新 VPS 开始，把容器服务通过 Nginx 以 HTTPS 发布。主线到[部署验收](#部署验收)结束；不需要 Hermes Agent 可以跳过安装。
@@ -131,6 +131,19 @@ mise --version
 ~~~
 
 mise 是用户级工具。不要用 root 安装，否则配置会进入 root 的家目录。
+
+## 安装 Node.js 24
+
+使用 mise 安装 Node.js 24，并将它设为 zhijunio 的默认版本：
+
+~~~bash
+mise use --global node@24
+
+node --version
+npm --version
+~~~
+
+`node@24` 表示 Node.js 24.x 最新版本。mise 会从 Node.js 官方构建下载并管理 Node.js，同时提供 npm。
 
 ## 配置防火墙
 
@@ -342,6 +355,7 @@ sudo fail2ban-client status sshd
 - [Ubuntu OpenSSH](https://ubuntu.com/server/docs/openssh-server/)
 - [Fail2ban SSH 配置](https://fail2ban.dev/guides/ssh/)
 - [mise 安装](https://github.com/jdx/mise/blob/main/docs/getting-started.md)
+- [mise Node.js](https://mise.jdx.dev/lang/node.html)
 - [Docker Engine for Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
 - [Docker 日志配置](https://docs.docker.com/engine/logging/configure/)
 - [Docker 防火墙](https://docs.docker.com/engine/network/packet-filtering-firewalls)
